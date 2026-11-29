@@ -1040,3 +1040,37 @@ Vérification croisée : 4 bugs (couverture sans cuir, bandeau sans cuir,
 bouton Apparence revenu, entrée Apparence revenue), **4 détectés**.
 Navigateur : 5 vérifications réussies, dont la couleur calculée
 (`color-scheme`) de la page et du cuir.
+
+### Check-up final (29/11/2026)
+
+**Backend — 13 fichiers, 147 tests** (+5) ; **frontend — 33 fichiers, 212
+tests** (inchangés, après la mise à jour d'Angular en 22.3.0). Build sans
+avertissement. `npm audit` : 0 vulnérabilité des deux côtés.
+
+| Fichier | Cas | Attendu | Observé |
+|---|---|---|---|
+| `config.test.js` **(nouveau, 4)** | secret absent ou vide | refusé (« JWT_SECRET manque ») | ✅ |
+| | secret de développement | refusé (il est public) | ✅ |
+| | longueur | 31 caractères refusés, 32 acceptés | ✅ |
+| | message d'erreur | ne contient jamais la valeur | ✅ |
+| `reactions.test.js` (+1, 4 modifiés) | compteurs | `updateOne` reçoit `{ timestamps: false }` (like, retrait, commentaire, suppression) | ✅ |
+| | requête réellement construite par Mongoose (collection interceptée) | sans `updatedAt` avec l'option ; avec `updatedAt` sans elle | ✅ |
+
+**Vérification croisée (8 bugs introduits volontairement, backend) :**
+
+| Bug introduit | Résultat |
+|---|---|
+| secret : absent accepté ; secret de développement accepté ; longueur non contrôlée ; minimum abaissé à 16 ; valeur recopiée dans le message | détectés |
+| compteurs : option retirée de l'appel ; option vidée ; option inversée | détectés |
+
+Résultat : 8 bugs sur 8 détectés.
+
+**Vérifications hors tests unitaires :**
+- démarrage réel du serveur : refus sans secret, avec le secret de
+  développement, avec un secret trop court ; un secret valide passe à
+  l'étape suivante ;
+- sur Atlas : une mise à jour de compteur avec l'option laisse la date de
+  l'album inchangée.
+
+**Vérification navigateur** : parcours complet, 3 comptes et un visiteur,
+**27 vérifications réussies** (détail dans `compte-rendu/V2.md`, partie 3).

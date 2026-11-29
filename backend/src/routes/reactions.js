@@ -46,10 +46,16 @@ function toPublicComment(comment, author, album, userId, replies = []) {
   };
 }
 
-/** Ajoute `delta` à un compteur de l'album (sans jamais le faire passer sous 0). */
+/**
+ * Ajoute `delta` à un compteur de l'album (sans jamais le faire passer sous 0).
+ * `timestamps: false` : une réaction n'est pas une modification de l'album,
+ * sa date « mis à jour le » (et son rang dans les listes triées par date) ne
+ * doit pas bouger (bug trouvé au check-up du 29/11/2026).
+ */
+export const COUNTER_UPDATE = { timestamps: false };
 function bump(albumId, field, delta) {
   const filter = delta < 0 ? { _id: albumId, [field]: { $gte: -delta } } : { _id: albumId };
-  return Album.updateOne(filter, { $inc: { [field]: delta } });
+  return Album.updateOne(filter, { $inc: { [field]: delta } }, COUNTER_UPDATE);
 }
 
 /** Routes montées sur /api/albums : réactions d'un album. */

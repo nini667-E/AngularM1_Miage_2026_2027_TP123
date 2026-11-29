@@ -7,9 +7,10 @@
 > Journal détaillé étape par étape : [compte-rendu/V2.md](compte-rendu/V2.md).
 > Échanges avec l'assistant IA : [RAPPORT_IA_MODELE.md](RAPPORT_IA_MODELE.md), section V2.
 
-**État au 17/11/2026** : conception terminée (points 1 à 4 du sujet) ;
-étapes 0 à 7 terminées ; étape 8 : profil et finitions terminés. Il reste
-le check-up final et la livraison (fusion dans `main`, tag `v2.0`).
+**État au 29/11/2026 (livraison)** : conception terminée (points 1 à 4 du sujet) ;
+étapes 0 à 8 terminées (profil et finitions, refonte du design, check-up
+final) ; **livrée le 29/11/2026** : `V2` fusionnée dans `main`, tag
+`v2.0`.
 
 **Fonctionnalités disponibles** : inscription, connexion, profil ;
 navigation ; **albums** (créer, modifier, supprimer ; thème facultatif
@@ -159,7 +160,7 @@ réponse prête à afficher. 4) Une seule adresse (`/api`) pour Angular.
 | 5 | Partage et arrêt du partage | ✅ 02/11/2026 |
 | 6 | Likes et commentaires | ✅ 02/11/2026 |
 | 7 | Découverte : récents, activité, recherche | ✅ 11/11/2026 |
-| 8 | Profil, finitions, design, check-up, tag `v2.0` | profil et finitions ✅ 17/11/2026 ; refonte du design ✅ 29/11/2026 ; check-up et livraison à faire |
+| 8 | Profil, finitions, design, check-up, tag `v2.0` | profil et finitions ✅ 17/11/2026 ; refonte du design ✅ 29/11/2026 ; check-up ✅ 29/11/2026 ; livraison ✅ 29/11/2026 (tag `v2.0`) |
 
 Chaque étape comprend : backend (+ `API_CONTRACT.md`), tests backend,
 frontend, tests frontend, build, vérification dans le navigateur,
@@ -183,6 +184,7 @@ Détail (tableaux attendu / observé) : [Tests.md](Tests.md), section V2.
 | 8, profil et finitions (17/11/2026) | 142/142 (12 fichiers) | 200/200 (32 fichiers) | ✅ | ✅ 27 vérifications, 3 comptes |
 | 8, refonte du design (29/11/2026) | 142/142 (inchangé) | 214/214 (34 fichiers) | ✅ | ✅ 7 vérifications, 2 thèmes, écran large et mobile |
 | 8, thème clair seul (29/11/2026) | 142/142 (inchangé) | 212/212 (33 fichiers) | ✅ | ✅ 5 vérifications |
+| 8, check-up final (29/11/2026) | 147/147 (13 fichiers) | 212/212 (33 fichiers) | ✅ | ✅ 27 vérifications, parcours complet, 3 comptes + visiteur |
 
 **Méthode.** Les tests frontend simulent le backend
 (`provideHttpClientTesting()`) ; les tests backend n'utilisent pas MongoDB
@@ -259,3 +261,13 @@ placée) n'étaient visibles que sur les captures : pour l'apparence, la
 vérification dans un vrai navigateur reste indispensable. Avoir regroupé
 les couleurs en variables `light-dark()` a rendu le thème clair possible
 sans dupliquer une seule feuille de style.
+
+**Enseignement du check-up final (29/11/2026).** Un dernier passage complet
+a encore trouvé un vrai bug, présent depuis l'étape 6 : un like ou un
+commentaire changeait la date « mis à jour le » de l'album (Mongoose met à
+jour `updatedAt` à chaque modification, même d'un simple compteur). Il
+n'était visible qu'en comparant une date affichée avec l'historique réel de
+l'album. Le check-up a aussi relevé des points d'hygiène du dépôt : 559
+fichiers `node_modules/` suivis par erreur depuis le TP1, un secret JWT de
+secours public, des dépendances à mettre à jour. Tout a été corrigé, avec
+des tests et une vérification croisée (8 bugs sur 8 détectés).

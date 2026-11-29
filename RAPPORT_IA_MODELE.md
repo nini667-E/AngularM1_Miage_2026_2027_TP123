@@ -3709,3 +3709,94 @@ barre du haut (+ test), couverture et page d'album (+ tests) ; supprimés
 des couleurs sombres sur une page claire (`color-scheme` local), et
 pourquoi une variable qui en combine d'autres (`--cv-gold`) doit être
 redéclarée là où ses composantes changent.
+
+### Entrée V2.10 — Refonte commitée, check-up final (29/11/2026)
+
+**Prompts (recopiés tels quels, réponses à choix entre crochets).**
+> c est bon tu peux commit et on arrive vers la fin
+
+> arrete les serveurs et fais le check up
+>
+> [Corrections : node_modules racine, README et REPORT, Mises à jour de sécurité, Secret JWT obligatoire]
+> [Navigateur : Démarrer, tester, arrêter]
+> [Démarrage : Oui, implémente directement]
+>
+> [Correction : Oui, corriger]
+> [Données : Recalculer]
+> [Démarrage : Oui, implémente directement]
+
+**Démarche de l'agent.**
+- Commit `7a171dd` (refonte du design), non poussé.
+- Arrêt des serveurs. **Erreur de l'agent** : arrêter les tâches ne
+  suffisait pas, des processus `node` occupaient encore les ports 3000 et
+  4200. Ils ont été identifiés (vérifiés comme `node`) puis arrêtés, et
+  les ports vérifiés libres. Même vérification à la fin du check-up.
+- **Audit sans modification**, puis rapport et questions : tests, build,
+  routes comparées au contrat (42 sur 42), sujet relu point par point,
+  secrets, audit des dépendances. Les URI des documents ont été vérifiées
+  sans être affichées (seulement « emplacement ou non »).
+- Corrections choisies, puis passage complet dans le navigateur, qui a
+  révélé un bug ; deuxième série de questions, correction, recalcul des
+  données.
+
+**Erreurs, bugs et décisions.**
+1. **559 fichiers `node_modules/`** suivis depuis le TP1 : retirés du
+   suivi, avec le `package.json` racine inutile.
+2. **Mise à jour d'Angular** : `npm install` paquet par paquet refusé
+   (versions liées) ; `ng update` a fait la mise à jour d'un bloc. Il a
+   laissé l'outil de build en 22.1, mis à jour ensuite : 0 vulnérabilité.
+3. **Secret JWT** : avant de le rendre obligatoire, l'agent a vérifié que
+   le `.env` local en contient un valide, en n'affichant que des nombres
+   (une ligne, 64 caractères, différent du secret de développement). Le
+   contenu de `.env` n'a jamais été affiché.
+4. **Bug de date des albums**, vu sur une capture du harnais : une
+   réaction modifiait `updatedAt`. Le premier test écrit par l'agent était
+   faux (il lisait une option interne de Mongoose qui n'existe pas sous ce
+   nom) ; il a été remplacé par un test qui intercepte la requête que
+   Mongoose enverrait vraiment. Données recalculées par un script hors
+   dépôt, d'abord en simulation, puis appliqué ; relecture : plus rien à
+   corriger.
+5. **Harnais** : 24/27 au premier essai, à cause du harnais lui-même
+   (sélecteur, attente, `404` attendu compté comme erreur) ; corrigé,
+   27/27.
+6. **Erreurs de l'agent sur la documentation** : nombre de fichiers de
+   test backend écrit 14 au lieu de 13 (`helpers.js` compté), corrigé ;
+   une commande d'écriture de la documentation refusée par le shell
+   (guillemets), relancée par des fichiers de script.
+
+**Vérifications.** Backend 147/147, frontend 212/212, build sans
+avertissement, `npm audit` à 0 ; 8 bugs introduits, 8 détectés ;
+démarrage réel du serveur avec un secret absent, public, trop court ;
+correction des dates vérifiée sur Atlas ; navigateur 27/27.
+
+**Fichiers modifiés.** Racine : `.gitignore` (nouveau), `package.json` et
+`package-lock.json` (supprimés), 559 fichiers `node_modules/` (retirés du
+suivi), `README.md`, `REPORT.md`, `API_CONTRACT.md`, `Tests.md`,
+`compte-rendu/V2.md`, cette entrée. Backend : `src/config.js`,
+`src/server.js`, `src/routes/reactions.js`, `test/config.test.js`
+(nouveau), `test/reactions.test.js`, `package-lock.json`, `analyse.md`.
+Frontend : `package.json`, `package-lock.json`, `analyse.md`.
+
+**Ce que je sais expliquer sans l'agent.**
+- Pourquoi un secret de secours écrit dans le code n'est pas un secret.
+- Pourquoi Mongoose change `updatedAt` sur un simple `$inc`, et comment
+  l'éviter.
+- Pourquoi les paquets Angular se mettent à jour ensemble.
+- Pourquoi `node_modules` ne se versionne pas.
+
+### Entrée V2.11 — Livraison de la V2 (29/11/2026)
+
+**Prompt (recopié tel quel).**
+> oui on y va
+
+**Démarche de l'agent.** Vérification préalable : `main` entièrement
+contenue dans `V2` (aucun commit propre à `main`), donc fusion en avance
+rapide, comme aux TP précédents (aucun commit de fusion dans l'historique
+de `main`). README, REPORT et compte-rendu mis à jour avant le commit, pour
+que le tag `v2.0` désigne un état documenté comme livré. Ensuite : commit
+du check-up, push de `V2`, `git merge --ff-only V2` sur `main`, tag annoté
+`v2.0`, push de `main` et du tag, retour sur `V2`.
+
+**Ce que je sais expliquer sans l'agent.** La différence entre une fusion
+en avance rapide et un commit de fusion ; pourquoi un tag annoté pour une
+version livrée.

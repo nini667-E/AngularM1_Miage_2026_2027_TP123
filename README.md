@@ -2,7 +2,8 @@
 
 Réseau social de collectionneurs de **cartes Pokémon** : chacun range les
 photos de ses cartes dans des albums présentés comme un classeur, choisit
-qui peut les voir, et échange avec ses amis. Version en cours : **V2**
+qui peut les voir, et échange avec ses amis. Version actuelle : **V2**,
+livrée le 29/11/2026 (tag `v2.0`)
 (mini projet TP4 à TP6), voir [REPORT.md](REPORT.md).
 
 La **V1** (TP1 à TP3, tag `v1.0`) était *Guitar Practice Cloud*, une
@@ -25,7 +26,7 @@ documenté en détail.
 | Version | Contenu | Où la trouver |
 |---|---|---|
 | **V1** | TP1 à TP3 : authentification, profil, bibliothèque, suppression, progression d'upload, tests automatisés | tag Git `v1.0` |
-| **V2** | TP4 à TP6 : **Card Vault**, réseau de collectionneurs de cartes Pokémon (albums en classeur, amis, partage, recherche) — voir [REPORT.md](REPORT.md) | en cours (depuis le 01/11/2026), branche `V2` |
+| **V2** | TP4 à TP6 : **Card Vault**, réseau de collectionneurs de cartes Pokémon (albums en classeur, amis, partage, recherche) — voir [REPORT.md](REPORT.md) | tag Git `v2.0` (29/11/2026), branche `main` |
 
 Sur GitHub, choisir le tag `v1.0` dans le menu des branches pour consulter
 ou télécharger la V1 telle qu'elle a été rendue.
@@ -42,14 +43,19 @@ Créer un fichier `backend/.env` (il n'est jamais versionné, voir
 `backend/.gitignore`) contenant :
 
 ```env
-MONGODB_URI=mongodb+srv://<utilisateur>:<mot-de-passe>@<cluster>.mongodb.net/guitar-practice-cloud?appName=Cluster0
-JWT_SECRET=<une longue chaîne aléatoire>
+MONGODB_URI=mongodb+srv://<utilisateur>:<mot-de-passe>@<cluster>.mongodb.net/card-vault?appName=Cluster0
+JWT_SECRET=<une chaîne aléatoire d'au moins 32 caractères>
 PORT=3000
 ```
 
-- `MONGODB_URI` : l'URI fournie par Atlas, avec le nom de la base
-  (`guitar-practice-cloud`) ajouté juste avant le `?` ;
-- `JWT_SECRET` : le secret qui signe les tokens, à garder côté serveur ;
+- `MONGODB_URI` : l'URI fournie par Atlas, avec le nom de la base ajouté
+  juste avant le `?` : `card-vault` pour la V2 (la V1 utilisait
+  `guitar-practice-cloud`, nom repris dans `ATLAS_SETUP.md`) ;
+- `JWT_SECRET` : le secret qui signe les tokens et les URL des photos, à
+  garder côté serveur. **Obligatoire** depuis le 29/11/2026 : le serveur
+  refuse de démarrer s'il manque, s'il fait moins de 32 caractères ou s'il
+  vaut le secret de développement des tests. Pour en générer un :
+  `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` ;
 - `PORT` : facultatif, `3000` par défaut.
 
 > `ATLAS_SETUP.md` (fourni avec le sujet) indique `cp .env.example .env` :

@@ -1026,3 +1026,8 @@ mini projet.
 - **29/11/2026** — V2, étape 8 (partie 2), suite : thème sombre retiré
   (`ThemeService` et menu Apparence supprimés), classe `.cv-leather`,
   212 tests (§4.13, §6).
+- **29/11/2026** — V2, check-up final : Angular (framework, CDK, Material,
+  outils de build) passé de 22.1 / 22.2 à **22.3.0** par `ng update`
+  (correctif de sécurité de `@angular/router`, qui ne concernait que le
+  rendu côté serveur, non utilisé ici ; et de l'outillage de build),
+  0 vulnérabilité, 212 tests inchangés.

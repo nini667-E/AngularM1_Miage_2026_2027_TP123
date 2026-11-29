@@ -769,7 +769,12 @@ code de statut, durée) via un middleware placé en tête de la pile
 
 ```mermaid
 flowchart TD
-    A[node src/server.js] --> B[Lire MONGODB_URI depuis .env]
+    A[node src/server.js] --> S{checkSecret
+JWT_SECRET}
+    S -- absent, secret de dev
+ou < 32 caractères --> X0[throw Error
+arrêt immédiat]
+    S -- valide --> B[Lire MONGODB_URI depuis .env]
     B -- absente --> X[throw Error\narrêt immédiat]
     B -- présente --> C[mongoose.connect]
     C -- échec --> X2[throw Error\narrêt immédiat]
@@ -796,9 +801,11 @@ automatiquement au premier démarrage s'il n'existe pas déjà.
   bien exclu par `.gitignore`. `backend/.env.example` n'existe plus ; choix
   fait le 16/10/2026 : le README racine décrit directement le contenu
   attendu de `.env` au lieu de recréer ce fichier.
-- **JWT_SECRET par défaut** : si `JWT_SECRET` n'est pas défini,
-  `src/app.js` retombe sur la valeur codée en dur
-  `"tp1-development-secret"` — acceptable en développement uniquement.
+- **JWT_SECRET** : corrigé le 29/11/2026 (check-up). La valeur codée en dur
+  `"tp1-development-secret"` (`DEV_SECRET`, `config.js`) ne sert plus
+  qu'aux tests ; `server.js` appelle `checkSecret()` au démarrage et refuse
+  un secret absent, égal à `DEV_SECRET` ou de moins de 32 caractères, sans
+  jamais afficher la valeur.
 - **Pas de rate limiting** ni de protection anti-bruteforce sur
   `/api/auth/login`.
 - **Aucune limite de nombre de photos par utilisateur** ni de quota total
@@ -806,7 +813,18 @@ automatiquement au premier démarrage s'il n'existe pas déjà.
   Ko après conversion WebP).
 - **Dépendances** : `npm audit` signalait 4 vulnérabilités (Express et ses
   sous-dépendances, Multer) ; corrigées le 01/11/2026 par `npm audit fix`
-  (mises à jour compatibles, 0 vulnérabilité ensuite).
+  (mises à jour compatibles, 0 vulnérabilité ensuite). Le 29/11/2026
+  (check-up) : `mongoose` 9.x (assainissement des filtres, pollution de
+  prototype) mis à jour en 9.13.1 par `npm audit fix` ; 0 vulnérabilité.
+- **Dates des albums** : corrigé le 29/11/2026. Les compteurs `likeCount` /
+  `commentCount` étaient mis à jour par `Album.updateOne`, et Mongoose
+  rafraîchit alors `updatedAt` (option `timestamps` du schéma) : une
+  réaction changeait « mis à jour le » et le rang de l'album dans les
+  listes triées par date. `bump()` passe maintenant `COUNTER_UPDATE =
+  { timestamps: false }`. Les ajouts et retraits de cartes, eux, changent
+  toujours la date (voulu). Le retrait d'un ami (`$pull` des partages) la
+  change aussi : c'est une modification du partage de l'album, laissée
+  telle quelle.
 
 ---
 
@@ -882,3 +900,7 @@ Les autres flux sociaux (étapes 5 à 7) seront ajoutés au fil des étapes de l
   `/albums`), 142 tests (§1, §1.2, §2.1, §4.11).
 - **29/11/2026** — V2, étape 8 (partie 2), refonte du design : aucun
   changement côté serveur (ni route, ni modèle), 142 tests inchangés.
+- **29/11/2026** — V2, check-up final : `checkSecret()` (secret JWT
+  obligatoire, `config.js`, `server.js`), compteurs de réactions sans
+  `updatedAt` (`COUNTER_UPDATE`, `routes/reactions.js`), `mongoose` 9.13.1,
+  147 tests (§6, §7).

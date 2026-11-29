@@ -6,6 +6,7 @@ import { Album } from "../src/models/Album.js";
 import { Comment } from "../src/models/Comment.js";
 import { Friendship, pairKey } from "../src/models/Friendship.js";
 import { Like } from "../src/models/Like.js";
+import { COUNTER_UPDATE } from "../src/routes/reactions.js";
 import { User } from "../src/models/User.js";
 import { authHeaders, newId, realFetch, startServer } from "./helpers.js";
 
@@ -119,7 +120,7 @@ test("aimer (ami) : like créé une seule fois (upsert), compteur +1 ; répéter
   const [filter, , options] = upsert.mock.calls[0].arguments;
   assert.deepEqual(filter, { albumId: album._id, userId: bob });
   assert.deepEqual(options, { upsert: true });
-  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id }, { $inc: { likeCount: 1 } }]);
+  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id }, { $inc: { likeCount: 1 } }, { timestamps: false }]);
 
   mock.method(Like, "updateOne", async () => ({ upsertedCount: 0 }));
   const again = await call("PUT", `/api/albums/${album.id}/likes/me`, bob);
@@ -153,7 +154,7 @@ test("ne plus aimer : mon like seulement, compteur -1 sans passer sous 0 ; possi
   assert.equal(r.status, 200);
   assert.deepEqual(await r.json(), { likeCount: 0, likedByMe: false });
   assert.deepEqual(remove.mock.calls[0].arguments[0], { albumId: album._id, userId: carol });
-  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id, likeCount: { $gte: 1 } }, { $inc: { likeCount: -1 } }]);
+  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id, likeCount: { $gte: 1 } }, { $inc: { likeCount: -1 } }, { timestamps: false }]);
 
   mock.method(Like, "deleteOne", async () => ({ deletedCount: 0 }));
   await call("DELETE", `/api/albums/${album.id}/likes/me`, carol);
@@ -247,7 +248,7 @@ test("commenter : ami 201 (texte nettoyé, compteur +1) ; propriétaire et non-a
   assert.deepEqual([comment.text, comment.author, comment.canDelete], ["Belle collection", { id: bob, name: "Bob" }, true]);
   assert.deepEqual(create.mock.calls[0].arguments[0], { albumId: album._id, authorId: bob, text: "Belle collection", parentId: null });
   assert.equal(comment.parentId, null);
-  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id }, { $inc: { commentCount: 1 } }]);
+  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id }, { $inc: { commentCount: 1 } }, { timestamps: false }]);
 
   // Le propriétaire ne commente pas son album : il répond aux commentaires.
   const own = await call("POST", `/api/albums/${album.id}/comments`, alice, { text: "Merci !" });
@@ -314,7 +315,7 @@ test("supprimer un commentaire : auteur ou propriétaire ; ses réponses partent
   assert.equal((await call("DELETE", `/api/comments/${comment.id}`, bob)).status, 204);
   assert.deepEqual(remove.mock.calls[0].arguments[0], { _id: comment._id });
   assert.deepEqual(removeReplies.mock.calls[0].arguments[0], { parentId: comment._id });
-  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id, commentCount: { $gte: 1 } }, { $inc: { commentCount: -1 } }]);
+  assert.deepEqual(bump.mock.calls[0].arguments, [{ _id: album._id, commentCount: { $gte: 1 } }, { $inc: { commentCount: -1 } }, { timestamps: false }]);
 
   // Une réponse se supprime seule : ni sous-réponses, ni compteur.
   assert.equal((await call("DELETE", `/api/comments/${reply.id}`, alice)).status, 204);
@@ -345,4 +346,24 @@ test("modèles : un commentaire de plus de 500 caractères est refusé ; compteu
   await assert.rejects(new Comment({ albumId: newId(), authorId: bob, text: "x".repeat(501) }).validate());
   const album = new Album({ title: "A", ownerId: alice, likeCount: 3, commentCount: 4 });
   assert.deepEqual([album.toPublic(bob).likeCount, album.toPublic(bob).commentCount], [3, 4]);
+});
+
+// ------------------------------------------------------- date de l'album
+
+test("compteurs : Mongoose n'envoie pas updatedAt avec l'option des compteurs, l'enverrait sans elle", async () => {
+  // On intercepte la collection : on voit la requête que Mongoose enverrait
+  // à MongoDB (timestamps compris), sans base.
+  const sent = [];
+  mock.method(Album.collection, "updateOne", async (filter, update) => {
+    sent.push(update);
+    return { acknowledged: true, matchedCount: 1, modifiedCount: 1 };
+  });
+  const _id = new mongoose.Types.ObjectId();
+
+  await Album.updateOne({ _id }, { $inc: { likeCount: 1 } }, COUNTER_UPDATE);
+  await Album.updateOne({ _id }, { $inc: { likeCount: 1 } });
+
+  assert.equal(sent.length, 2);
+  assert.equal(sent[0].$set?.updatedAt, undefined, "réaction : date inchangée");
+  assert.ok(sent[1].$set?.updatedAt instanceof Date, "sans l'option, Mongoose aurait changé la date");
 });

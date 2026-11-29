@@ -30,6 +30,10 @@
 > **17/11/2026 — étape 8** : profils (`GET /users/:id`, `GET /users/:id/albums`) ;
 > `PUT /users/me` accepte aussi `bio` et `avatarId` ; `User` gagne `bio`
 > et `avatar` ; `PublicUser` gagne `avatar` (facultatif).
+> **29/11/2026 — check-up** : aucune route ne change. Précision de
+> comportement : un like ou un commentaire ne modifie plus `Album.updatedAt`
+> (« mis à jour le »), qui ne suit que les modifications de l'album et de
+> ses cartes. Le serveur refuse de démarrer sans `JWT_SECRET` valide.
 
 Base : `/api`. Sauf santé, inscription et connexion, envoyer
 `Authorization: Bearer <token>` (sinon `401`).
@@ -120,7 +124,9 @@ Album = {
   likeCount, commentCount,      // étape 6
   sharedCount: number | null,   // étape 5 : nombre d'amis destinataires,
                                 // pour le propriétaire seulement (sinon null)
-  createdAt, updatedAt
+  createdAt, updatedAt          // updatedAt : modification de l'album ou de
+                                // ses cartes ; pas les likes ni les
+                                // commentaires (29/11/2026)
 }
 
 AlbumDetail = Album & { owner: { id, name, relation } }

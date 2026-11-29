@@ -1,10 +1,19 @@
 import mongoose from "mongoose";
 import { createApp } from "./app.js";
 import { User } from "./models/User.js";
+import { checkSecret } from "./config.js";
 
 // Le port et l'URI viennent de l'environnement du backend, jamais d'Angular.
 const port = process.env.PORT || 3000;
 const uri = process.env.MONGODB_URI;
+
+try {
+  // Sans vrai secret, n'importe qui pourrait fabriquer des tokens valides.
+  checkSecret(process.env.JWT_SECRET);
+} catch (error) {
+  console.error("[startup] Secret JWT refusé", error);
+  throw error;
+}
 
 if (!uri) {
   const error = new Error("MONGODB_URI manque dans backend/.env");
