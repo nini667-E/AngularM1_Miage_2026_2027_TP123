@@ -3582,3 +3582,130 @@ temporaires du contournement DNS (et du recalcul des compteurs) supprimés
 du dossier temporaire ; note de dépannage retirée du README. Le diagnostic
 reste décrit ci-dessus et dans `compte-rendu/V2.md`, comme trace de ce qui
 s'est passé.
+
+### Entrée V2.9 — Étape 8 (partie 1) commitée, refonte du design (29/11/2026)
+
+**Objectif.** Avant le check-up final, donner à l'application une identité
+visuelle plus marquée, et un thème clair. Le check-up et la livraison
+`v2.0` restent à valider séparément.
+
+**Prompts principaux (recopiés tels quels, réponses à choix entre
+crochets).**
+> alors tu peux deja faire un commit et un push classique de l'appli en l etat et avant le check up final on fera une p tite refonte niveau design et jee verrais si il y a encore des modifs que je peux ajouter
+
+Puis (voir le complément de l'entrée V2.8) : « oui je vais y reflechir
+arrete les serveurs en attendant et netoie tout ce qui concerne lee dns je
+vais eviter a l avenir de travailler en partage de connexion ». Enfin :
+> commit les modifs de documentation et on va passer au design
+>
+> [Direction : Classeur de collection]
+> [Titres : Titres à empattements]
+> [Zones : Accueil, Classeur d'album, Navigation et mobile, Animations]
+> [Thème clair : Oui, avec bascule]
+> [Thème par défaut : Sombre]
+> [Rythme : Tout d'un coup]
+> [Démarrage : Oui, implémente directement]
+
+**Démarche de l'agent.**
+- Commits `2476a35` (étape 8, partie 1) puis `9706959` (documentation),
+  poussés sur `V2`.
+- **Plan** : relevé des couleurs écrites en dur dans les feuilles de style
+  (elles empêchaient tout thème clair), puis questions sur la direction,
+  les zones et le thème.
+- Implémentation d'un coup, captures de travail dans les deux thèmes et
+  sur mobile, relecture des captures, tests, vérification croisée, captures
+  finales.
+
+**Choix techniques.**
+- **Couleurs en variables `light-dark()`** dans `styles.css`, et
+  `color-scheme` piloté par `html[data-theme]` : un seul jeu de feuilles
+  de style pour les deux thèmes, Material 3 compris.
+- **`ThemeService`** (Signal + `effect()`), choix mémorisé dans
+  `localStorage` avec repli sur le sombre.
+- **Cuir toujours sombre** (`color-scheme: dark` local) : c'est un objet,
+  pas un fond.
+- **`TiltDirective`** : la directive ne pose que deux variables CSS, le
+  style décide du rendu ; rien au tactile ni sous `prefers-reduced-motion`.
+- **Barre du bas sur mobile** au lieu du menu burger ; **vitrine** sur
+  l'Accueil calculée à partir des récents (aucune nouvelle route).
+
+**Vérifications réalisées.**
+- Frontend 214/214 (+14), backend inchangé (142), build sans erreur.
+- **Vérification croisée : 15 bugs**, tous détectés dès le premier passage.
+- Harnais Playwright hors dépôt : 7 vérifications, deux thèmes, écran
+  large et mobile, aucune erreur dans la console.
+
+**Erreurs, bugs et décisions.**
+1. **Défauts vus seulement sur capture**, corrigés : ombre d'une
+   couverture coupée par l'onglet de la Recherche ; coche du menu
+   Apparence placée avant le libellé (Material range tout `<mat-icon>`
+   direct en tête de ligne).
+2. **Erreurs de l'agent dans les tests** : trois assertions visaient mal
+   la page (le premier `<span>` d'un onglet était celui du badge ; le
+   texte des icônes était mêlé aux libellés ; l'initiale de l'avatar
+   précédait le pseudo). Les sélecteurs ont été corrigés, pas le code de
+   l'application.
+3. **Outil** : la version de Playwright installée dans le dossier
+   temporaire ne correspondait plus au navigateur en cache ; réinstallée
+   à la bonne version, toujours hors dépôt.
+
+**Fichiers effectivement modifiés.**
+- Frontend : nouveaux `shared/services/theme.service.ts`,
+  `shared/directives/tilt.ts`, avec leurs tests ; modifiés `styles.css`,
+  `material-theme.scss`, `index.html`, `main.ts`, la barre du haut (+
+  test), l'Accueil (+ test), la page d'album, la couverture, la tuile de
+  carte, le zoom, les feuilles de style des autres pages, `analyse.md`.
+- Backend : `analyse.md` seulement (journal).
+- Racine : `Tests.md`, `REPORT.md`, `compte-rendu/V2.md`, 8 captures
+  `v2-etape8-design-*.png`, cette entrée.
+
+**Ce que je sais expliquer sans l'agent.**
+- Comment `light-dark()` et `color-scheme` permettent deux thèmes avec une
+  seule feuille de style.
+- Pourquoi le cuir reste sombre dans le thème clair.
+- Comment la directive d'inclinaison communique avec le CSS par des
+  variables, et pourquoi elle ne fait rien au tactile.
+- Pourquoi les défauts d'apparence se voient sur des captures et pas dans
+  les tests unitaires.
+
+### Entrée V2.9b — Thème clair seul (29/11/2026)
+
+**Prompts (recopiés tels quels, réponses à choix entre crochets).**
+> ok c est pas mal comme ca mais juste enleve le theme sombre laisse le theme clair tout le temps
+>
+> [Couleurs : Garder le clair seul]
+> [Cuir : Cuir foncé]
+> [Démarrage : Oui, implémente directement]
+
+**Démarche et choix.**
+- Plan court, puis deux questions : que faire des valeurs sombres des
+  variables, et garder ou non le cuir sombre.
+- Les variables ne gardent que leur valeur claire. Point relevé au plan :
+  le cuir restait sombre en empruntant les valeurs sombres de ces mêmes
+  variables. L'agent a donc créé une classe globale `.cv-leather`, qui
+  remet `color-scheme: dark` pour Material et donne à l'or ses teintes
+  claires (le dégradé `--cv-gold` est redéclaré sur `:root, .cv-leather`
+  pour être recalculé avec elles).
+- `ThemeService`, le menu « Apparence » et le bouton des visiteurs sont
+  supprimés.
+
+**Erreur de l'agent.** Le premier script de modification s'est arrêté sur
+un `light-dark()` écrit dans un commentaire, avant d'écrire quoi que ce
+soit ; mais la suppression des fichiers de `ThemeService`, enchaînée dans
+la même commande, a été faite quand même. Elle était prévue, donc sans
+conséquence, mais l'ordre des commandes aurait dû l'éviter. Le script a été
+relancé en traitant les commentaires d'abord.
+
+**Vérifications.** Frontend 212/212, build sans erreur ; 4 bugs introduits,
+4 détectés ; navigateur : 5 vérifications, dont la page restée claire avec
+un ancien choix « sombre » en mémoire, et le cuir resté sombre.
+
+**Fichiers modifiés.** `styles.css`, `material-theme.scss`, `index.html`,
+barre du haut (+ test), couverture et page d'album (+ tests) ; supprimés
+`theme.service.ts` et son test ; `analyse.md` (frontend), `Tests.md`,
+`REPORT.md`, `compte-rendu/V2.md`, captures `v2-etape8-design-*-clair.png`.
+
+**Ce que je sais expliquer sans l'agent.** Pourquoi un objet peut garder
+des couleurs sombres sur une page claire (`color-scheme` local), et
+pourquoi une variable qui en combine d'autres (`--cv-gold`) doit être
+redéclarée là où ses composantes changent.

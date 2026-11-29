@@ -119,6 +119,11 @@ describe('AlbumPageComponent', () => {
     expect(text('.description')).toContain('Les plus beaux');
   });
 
+  it('bandeau en cuir (classe cv-leather) : il reste sombre sur la page claire', () => {
+    showAlbum('someone-else');
+    expect(el.querySelector('header.banner')?.classList.contains('cv-leather')).toBe(true);
+  });
+
   it('visiteur : ni Modifier, ni Supprimer, ni « Ajouter une carte »', () => {
     showAlbum('someone-else');
 

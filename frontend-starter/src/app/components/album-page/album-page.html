@@ -38,7 +38,7 @@
   }
 
   @if (album(); as album) {
-    <header class="banner" [style.--album-color]="color()">
+    <header class="banner cv-leather" [style.--album-color]="color()">
       <div class="emblem" aria-hidden="true">
         @if (logo(); as logo) {
           <img [src]="logo" alt="" />
@@ -121,12 +121,21 @@
         <p class="error" role="alert">{{ cardsError() }}</p>
       }
 
-      <div class="page" [class.loading]="cardsLoading()">
+      <div class="page cv-stagger" [class.loading]="cardsLoading()">
+        <!-- Anneaux du classeur (étape 8), décoratifs. -->
+        <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
         @for (card of pockets(); track $index) {
           @if (cardsLoading()) {
-            <span class="pocket skeleton" aria-hidden="true"></span>
+            <span class="pocket skeleton" aria-hidden="true" [style.--i]="$index"></span>
           } @else if (card) {
-            <button type="button" class="pocket card" (click)="openCard(card)" [attr.aria-label]="'Voir ' + card.name">
+            <button
+              type="button"
+              class="pocket card"
+              cvTilt
+              [style.--i]="$index"
+              (click)="openCard(card)"
+              [attr.aria-label]="'Voir ' + card.name"
+            >
               <img [src]="card.photo.thumb" [alt]="card.name" loading="lazy" (error)="onImageError()" />
               <span class="sheen" aria-hidden="true"></span>
               <span class="badges">
@@ -140,7 +149,7 @@
               <span class="caption">{{ card.name }}</span>
             </button>
           } @else {
-            <span class="pocket empty" aria-hidden="true"></span>
+            <span class="pocket empty" aria-hidden="true" [style.--i]="$index"></span>
           }
         }
 

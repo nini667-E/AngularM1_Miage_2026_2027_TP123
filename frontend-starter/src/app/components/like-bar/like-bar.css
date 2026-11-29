@@ -8,13 +8,13 @@
 
 /* Cœur plein et rose une fois aimé (police Material Symbols : axe FILL). */
 .heart.liked {
-  --mat-button-outlined-label-text-color: #ff6b8b;
-  --mat-button-outlined-outline-color: rgb(255 107 139 / 0.6);
+  --mat-button-outlined-label-text-color: var(--cv-like);
+  --mat-button-outlined-outline-color: color-mix(in srgb, var(--cv-like) 60%, transparent);
 }
 .heart.liked mat-icon { font-variation-settings: 'FILL' 1; }
 
 .count { color: var(--mat-sys-on-surface-variant); }
-.count-icon { color: #ff6b8b; font-variation-settings: 'FILL' 1; }
+.count-icon { color: var(--cv-like); font-variation-settings: 'FILL' 1; }
 .count.none { padding: 0 0.5rem; font: var(--mat-sys-label-large); }
 
 .hint {

@@ -34,7 +34,7 @@ mat-tab-group .people { padding-top: 1rem; }
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--cv-border);
   border-radius: 12px;
-  background: rgb(255 255 255 / 0.02);
+  background: var(--cv-tint);
 }
 
 .name {

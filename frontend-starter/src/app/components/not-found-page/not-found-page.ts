@@ -30,7 +30,7 @@ import { MatIconModule } from '@angular/material/icon';
       place-items: center;
       width: 96px;
       aspect-ratio: 63 / 88;
-      border: 2px dashed rgb(201 162 77 / 0.55);
+      border: 2px dashed var(--cv-gold-line);
       border-radius: 10px;
       color: var(--mat-sys-primary);
       font: var(--mat-sys-display-medium);

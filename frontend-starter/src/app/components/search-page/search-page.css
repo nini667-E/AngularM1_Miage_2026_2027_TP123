@@ -18,7 +18,8 @@
 .query { grid-column: 1 / -1; }
 .clear { justify-self: start; align-self: center; }
 
-.tab-body { padding-top: 1.25rem; }
+/* Marge basse : l'onglet coupe ce qui dépasse, dont l'ombre des pochettes. */
+.tab-body { padding: 1.25rem 0 1.5rem; }
 .hint { margin: 0 0 1rem; color: var(--mat-sys-on-surface-variant); }
 
 .albums,

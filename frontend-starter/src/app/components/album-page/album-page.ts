@@ -31,6 +31,7 @@ import { ReactionSummary } from '../../shared/models/reaction.model';
 import { ReactionService } from '../../shared/services/reaction.service';
 import { Title } from '@angular/platform-browser';
 import { pageTitle } from '../../shared/utils/page-title';
+import { TiltDirective } from '../../shared/directives/tilt';
 
 /** Une page de classeur = 9 pochettes, comme un vrai classeur de collection. */
 export const CARDS_PER_PAGE = 9;
@@ -50,6 +51,7 @@ export const CARDS_PER_PAGE = 9;
     FriendButtonComponent,
     LikeBarComponent,
     AlbumCommentsComponent,
+    TiltDirective,
   ],
   templateUrl: './album-page.html',
   styleUrl: './album-page.css',

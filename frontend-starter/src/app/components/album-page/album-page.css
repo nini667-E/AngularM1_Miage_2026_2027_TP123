@@ -12,19 +12,33 @@
 .message mat-icon { width: 48px; height: 48px; font-size: 48px; }
 .message h1 { margin: 0.5rem 0 0; color: var(--mat-sys-on-surface); font: var(--mat-sys-headline-small); }
 
-/* En-tête : « cuir » teinté par le type, comme la couverture. */
+/* En-tête : couverture de cuir teintée par le type, avec coutures dorées
+   (étape 8). Le cuir est un objet sombre sur la page claire : classe
+   globale .cv-leather (styles.css). */
 .banner {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 1.5rem;
   align-items: center;
-  padding: 1.5rem;
+  padding: 1.75rem;
+  color: var(--mat-sys-on-surface);
   background:
-    radial-gradient(circle at 12% 50%, color-mix(in srgb, var(--album-color) 30%, transparent), transparent 55%),
-    linear-gradient(160deg, color-mix(in srgb, var(--album-color) 18%, #141a2c), #0b0f1b);
-  border: 1px solid rgb(201 162 77 / 0.3);
+    radial-gradient(circle at 12% 50%, color-mix(in srgb, var(--album-color) 35%, transparent), transparent 55%),
+    linear-gradient(160deg, color-mix(in srgb, var(--album-color) 22%, var(--cv-leather)), color-mix(in srgb, var(--cv-leather) 85%, black));
   border-radius: 20px;
+  box-shadow: 0 18px 40px var(--cv-shadow), inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
+/* Coutures : un pointillé doré à quelques pixels du bord. */
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgb(226 189 102 / 0.45);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.banner > * { position: relative; z-index: 1; }
 .emblem {
   display: grid;
   place-items: center;
@@ -36,6 +50,7 @@
 
 .eyebrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   margin: 0;
@@ -43,12 +58,18 @@
   font: var(--mat-sys-label-large);
 }
 .eyebrow mat-icon { width: 18px; height: 18px; font-size: 18px; }
-h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight: 700; }
+h1 {
+  margin: 0.25rem 0 0.5rem;
+  font: var(--mat-sys-headline-medium);
+  font-family: var(--cv-font-display);
+  font-weight: 700;
+}
 .description { margin: 0 0 0.75rem; max-width: 60ch; white-space: pre-line; }
 .meta { margin: 0.75rem 0 0; color: var(--mat-sys-on-surface-variant); font: var(--mat-sys-body-small); }
-.actions { display: flex; align-items: center; gap: 0.25rem; align-self: start; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; align-self: start; }
 
-/* Classeur : une page de 9 pochettes au format d'une carte (63 × 88 mm). */
+/* Classeur : une page de 9 pochettes au format d'une carte (63 × 88 mm),
+   avec ses anneaux à gauche. */
 .binder { margin-top: 1.5rem; }
 .binder-toolbar {
   display: flex;
@@ -56,7 +77,7 @@ h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto 1rem;
 }
 .page {
@@ -64,30 +85,65 @@ h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(0.5rem, 2vw, 1.25rem);
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
   padding: clamp(0.75rem, 3vw, 1.5rem);
-  background: linear-gradient(180deg, #121828, #0e1322);
-  border: 1px solid rgb(201 162 77 / 0.25);
-  border-radius: 18px;
-  box-shadow: inset 0 0 40px rgb(0 0 0 / 0.5), 0 18px 40px rgb(0 0 0 / 0.35);
+  padding-left: clamp(2.5rem, 7vw, 3.75rem);
+  background:
+    linear-gradient(90deg, var(--cv-gold-faint), transparent 12%),
+    linear-gradient(180deg, var(--cv-surface), var(--cv-sunken));
+  border: 1px solid var(--cv-gold-line);
+  border-radius: 6px 18px 18px 6px;
+  box-shadow:
+    inset 10px 0 18px -12px var(--cv-shadow-strong),
+    0 18px 40px var(--cv-shadow),
+    6px 6px 0 -1px var(--cv-surface-high),
+    6px 6px 0 0 var(--cv-gold-line);
 }
+/* Anneaux métalliques, à cheval sur le bord gauche. */
+.rings {
+  position: absolute;
+  inset: 0 auto 0 clamp(0.6rem, 2vw, 1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 2.5rem 0;
+  pointer-events: none;
+}
+.rings i {
+  display: block;
+  width: clamp(1.1rem, 3vw, 1.5rem);
+  height: 0.55rem;
+  background: var(--cv-ring);
+  border-radius: 999px;
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.45), inset 0 -1px 1px rgb(0 0 0 / 0.35);
+}
+
 .pocket {
   position: relative;
   display: block;
   aspect-ratio: 63 / 88;
   padding: 0;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 8px;
+}
+/* Pochette plastique : un reflet en biais posé sur tout ce qu'elle contient. */
+.pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(125deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.04) 28%, transparent 40%, transparent 70%, rgb(255 255 255 / 0.06) 100%);
+  pointer-events: none;
 }
 .pocket.empty {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01));
-  border: 1px dashed rgb(201 162 77 / 0.35);
+  background: linear-gradient(160deg, var(--cv-gold-faint), transparent);
+  border: 1px dashed var(--cv-gold-line);
 }
 
 /* Emplacements « fantômes » animés pendant le chargement. */
 .pocket.skeleton {
-  background: linear-gradient(100deg, #182036 30%, #232d48 50%, #182036 70%);
+  background: linear-gradient(100deg, var(--cv-surface-high) 30%, var(--cv-surface) 50%, var(--cv-surface-high) 70%);
   background-size: 300% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
@@ -96,26 +152,29 @@ h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight
   to { background-position: 0 0; }
 }
 
-/* Carte rangée : photo plein cadre, liseré doré, reflet au survol. */
+/* Carte rangée : photo plein cadre, liseré doré ; au survol, elle se
+   soulève et s'incline vers la souris (directive cvTilt : --rx, --ry). */
 .pocket.card {
   cursor: pointer;
-  background: #0b0f1b;
-  border: 1px solid rgb(201 162 77 / 0.45);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 0.45);
+  background: var(--cv-sunken);
+  border: 1px solid var(--cv-gold-line);
+  box-shadow: 0 6px 16px var(--cv-shadow);
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 .pocket.card img { width: 100%; height: 100%; object-fit: cover; }
 .pocket.card:hover,
 .pocket.card:focus-visible {
   z-index: 1;
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 16px 32px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(243 217 139 / 0.6);
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.04);
+  box-shadow: 0 18px 34px var(--cv-shadow-strong), 0 0 0 1px #e2bd66;
   outline: none;
 }
-/* Reflet or métallique qui balaie la carte au survol (sans arc-en-ciel). */
+/* Reflet or métallique qui balaie la carte au survol. */
 .sheen {
   position: absolute;
   inset: 0;
+  z-index: 3;
   background: linear-gradient(115deg, transparent 35%, rgb(255 243 209 / 0.35) 48%, rgb(214 176 90 / 0.18) 55%, transparent 65%);
   background-size: 250% 100%;
   background-position: 120% 0;
@@ -126,8 +185,11 @@ h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight
 .pocket.card:hover .sheen,
 .pocket.card:focus-visible .sheen { opacity: 1; background-position: -20% 0; }
 
+/* Pastilles et légende posées sur la photo : toujours sombres (lisibles sur
+   n'importe quelle image). */
 .badges {
   position: absolute;
+  z-index: 4;
   top: 6px;
   left: 6px;
   right: 6px;
@@ -148,13 +210,14 @@ h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight
 .category {
   margin-left: auto;
   padding: 1px 7px;
-  color: var(--mat-sys-on-surface);
+  color: #f4ecdc;
   font: var(--mat-sys-label-small);
   background: rgb(13 18 32 / 0.85);
   border-radius: 999px;
 }
 .caption {
   position: absolute;
+  z-index: 4;
   inset: auto 0 0 0;
   padding: 1.2rem 0.5rem 0.4rem;
   overflow: hidden;
@@ -168,6 +231,7 @@ h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight
 
 .binder-note {
   position: absolute;
+  z-index: 5;
   inset: 50% auto auto 50%;
   display: flex;
   align-items: center;
@@ -175,16 +239,17 @@ h1 { margin: 0.25rem 0 0.5rem; font: var(--mat-sys-headline-medium); font-weight
   margin: 0;
   padding: 0.6rem 1rem;
   white-space: nowrap;
-  background: rgb(13 18 32 / 0.92);
-  border: 1px solid var(--cv-border);
+  background: var(--cv-glass);
+  border: 1px solid var(--cv-gold-line);
   border-radius: 999px;
+  box-shadow: 0 8px 20px var(--cv-shadow);
   transform: translate(-50%, -50%);
 }
-.binder-note mat-icon { color: var(--mat-sys-primary); }
+.binder-note mat-icon { color: var(--cv-gold-solid); }
 
-mat-paginator { max-width: 720px; margin: 0.75rem auto 0; background: transparent; }
+mat-paginator { max-width: 760px; margin: 0.75rem auto 0; background: transparent; }
 .credit {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0.75rem auto 0;
   color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-body-small);
@@ -192,7 +257,7 @@ mat-paginator { max-width: 720px; margin: 0.75rem auto 0; background: transparen
 }
 
 @media (max-width: 720px) {
-  .banner { grid-template-columns: 1fr; }
+  .banner { grid-template-columns: 1fr; padding: 1.4rem; }
   .emblem { justify-self: start; width: 96px; height: 64px; }
   .binder-note { white-space: normal; text-align: center; }
 }

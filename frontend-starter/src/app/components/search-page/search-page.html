@@ -78,9 +78,9 @@
             {{ hasFilters() ? 'Aucun album ne correspond à ta recherche.' : 'Aucun album à afficher pour l’instant.' }}
           </p>
         }
-        <ul class="albums">
+        <ul class="albums cv-stagger">
           @for (album of albums.items(); track album.id) {
-            <li><app-album-cover [album]="album" [owner]="album.owner" /></li>
+            <li [style.--i]="$index"><app-album-cover [album]="album" [owner]="album.owner" /></li>
           }
         </ul>
         @if (albums.total() > perPage) {
@@ -110,9 +110,9 @@
           @if (cards.loaded() && cards.total() === 0) {
             <p class="hint no-cards">Aucune carte ne correspond à ta recherche.</p>
           }
-          <ul class="cards">
+          <ul class="cards cv-stagger">
             @for (card of cards.items(); track card.id) {
-              <li><app-card-tile [card]="card" /></li>
+              <li [style.--i]="$index"><app-card-tile [card]="card" /></li>
             }
           </ul>
           @if (cards.total() > perPage) {

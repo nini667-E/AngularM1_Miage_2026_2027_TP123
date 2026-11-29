@@ -984,3 +984,59 @@ Recherche ont dépassé leur temps quand la machine était chargée. Rien n'a
 
 **Vérification navigateur** : 27 vérifications, toutes réussies (détail
 dans `compte-rendu/V2.md`, étape 8).
+
+### Étape 8, partie 2 — Refonte du design (29/11/2026)
+
+**Backend** : inchangé, 142 tests (aucune route modifiée).
+
+**Frontend — 34 fichiers, 214 tests** (+14) :
+
+| Fichier | Cas | Attendu | Observé |
+|---|---|---|---|
+| `theme.service.spec.ts` **(nouveau, 4)** | défaut | sombre, posé sur `<html data-theme>` | ✅ |
+| | choix | appliqué, mémorisé, relu au démarrage suivant | ✅ |
+| | valeur stockée inconnue ou stockage indisponible | retour au sombre, pas d'erreur | ✅ |
+| `tilt.spec.ts` **(nouveau, 5)** | souris | `--rx` / `--ry` selon la position, 8° au plus par défaut | ✅ |
+| | `[cvTilt]="12"` | 12° au plus | ✅ |
+| | la souris sort | remise à plat (variables retirées) | ✅ |
+| | tactile, stylet ; réduction des animations demandée | aucune inclinaison | ✅ |
+| `app.spec.ts` (+3) | barre du bas, connecté | Accueil, Albums, Recherche, Amis, Profil → `/users/<mon id>` | ✅ |
+| | visiteur | pas de barre du bas | ✅ |
+| | menu Apparence | Sombre, Clair, Comme le système ; coche sur le choix actif ; le clic applique et mémorise | ✅ |
+| `home-page.spec.ts` (+2) | pièce du moment | la dernière carte, en grande image, vers son album et son collectionneur | ✅ |
+| | aucune carte publique | pas de vitrine | ✅ |
+
+**Vérification croisée (15 bugs introduits volontairement, frontend) :**
+
+| Bug introduit | Résultat |
+|---|---|
+| inclinaison : sens vertical inversé ; acceptée au tactile ; réduction des animations ignorée ; pas de remise à plat ; maximum fixé à 8 | détectés |
+| thème : clair par défaut ; choix non mémorisé | détectés |
+| barre du bas : « Profil » vers `/profile` ; libellé « Mes albums » non raccourci ; affichée aux visiteurs | détectés |
+| menu Apparence : coche sur tous les choix ; clic sans effet | détectés |
+| vitrine : dernière carte de la liste au lieu de la plus récente ; miniature au lieu de la grande image ; lien vers la Recherche | détectés |
+
+Résultat : 15 bugs sur 15 détectés dès le premier passage.
+
+**Ce que les tests ne voient pas** : deux défauts visibles seulement sur
+les captures (ombre coupée par l'onglet de la Recherche, coche mal placée
+dans le menu), corrigés. Le rendu lui-même (cuir, anneaux, couleurs des
+deux thèmes) est vérifié sur captures, pas par des tests.
+
+**Vérification navigateur** : 7 vérifications réussies, dans les deux
+thèmes, sur écran large et sur mobile (détail dans `compte-rendu/V2.md`).
+
+**Retrait du thème sombre (29/11/2026)** — frontend **33 fichiers, 212
+tests** (−4 de `ThemeService`, supprimé ; le test du menu Apparence est
+remplacé ; +2 pour le cuir) :
+
+| Fichier | Cas | Attendu | Observé |
+|---|---|---|---|
+| `app.spec.ts` | thème clair seul | aucun « Apparence », pas de bouton de thème, pas de `data-theme` | ✅ |
+| `album-cover.spec.ts` (+1) | couverture | classe `cv-leather` (cuir sombre sur la page claire) | ✅ |
+| `album-page.spec.ts` (+1) | bandeau | classe `cv-leather` | ✅ |
+
+Vérification croisée : 4 bugs (couverture sans cuir, bandeau sans cuir,
+bouton Apparence revenu, entrée Apparence revenue), **4 détectés**.
+Navigateur : 5 vérifications réussies, dont la couleur calculée
+(`color-scheme`) de la page et du cuir.

@@ -43,9 +43,9 @@
             </button>
           </div>
         } @else {
-          <ul class="grid">
+          <ul class="grid cv-stagger">
             @for (album of albums(); track album.id) {
-              <li><app-album-cover [album]="album" /></li>
+              <li [style.--i]="$index"><app-album-cover [album]="album" /></li>
             }
           </ul>
           @if (total() > limit()) {
@@ -78,9 +78,9 @@
             <p>Quand un ami partage un de ses albums privés avec toi, il apparaît ici.</p>
           </div>
         } @else {
-          <ul class="grid">
+          <ul class="grid cv-stagger">
             @for (album of shared(); track album.id) {
-              <li><app-album-cover [album]="album" [owner]="album.owner" /></li>
+              <li [style.--i]="$index"><app-album-cover [album]="album" [owner]="album.owner" /></li>
             }
           </ul>
           @if (sharedTotal() > limit()) {

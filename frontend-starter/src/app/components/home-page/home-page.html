@@ -7,21 +7,57 @@
     <p class="subtitle">Les dernières trouvailles des collectionneurs, et ce que font tes amis.</p>
   </header>
 
+  <!-- La pièce du moment (étape 8) : la dernière carte publique, en vitrine. -->
+  @if (featured(); as card) {
+    <section class="hero" aria-labelledby="hero-title">
+      <a class="hero-card" [routerLink]="['/albums', card.album.id]" [cvTilt]="12" [attr.aria-label]="'Voir ' + card.name + ' dans ' + card.album.title">
+        <img [src]="card.photo.full" [alt]="card.name" />
+      </a>
+      <div class="hero-text">
+        <p class="hero-eyebrow">
+          <mat-icon aria-hidden="true">auto_awesome</mat-icon>
+          La pièce du moment
+        </p>
+        <h2 id="hero-title" class="hero-name cv-gold-text">{{ card.name }}</h2>
+        <p class="hero-where">
+          Rangée dans <b>{{ card.album.title }}</b> par
+          <a [routerLink]="['/users', card.owner.id]" class="hero-owner">
+            <app-avatar [name]="card.owner.name" [image]="card.owner.avatar" [size]="26" />
+            {{ card.owner.name }}
+          </a>
+        </p>
+        <div class="hero-actions">
+          <a mat-flat-button [routerLink]="['/albums', card.album.id]">
+            <mat-icon>auto_stories</mat-icon>
+            Voir l’album
+          </a>
+          <a mat-stroked-button routerLink="/search">
+            <mat-icon>search</mat-icon>
+            Explorer
+          </a>
+        </div>
+      </div>
+    </section>
+  }
+
   <!-- Récemment ajouté (albums publics). -->
   <section class="block" aria-labelledby="recent-cards-title">
-    <h2 id="recent-cards-title">
-      <mat-icon aria-hidden="true">new_releases</mat-icon>
-      Dernières cartes
-    </h2>
+    <div class="block-head">
+      <h2 id="recent-cards-title">
+        <mat-icon aria-hidden="true">new_releases</mat-icon>
+        Dernières cartes
+      </h2>
+      <a mat-button routerLink="/search" class="see-all">Tout voir</a>
+    </div>
     @if (recentError()) {
       <p class="error recent-error" role="alert">{{ recentError() }}</p>
     } @else if (recent(); as r) {
       @if (r.cards.length === 0) {
         <p class="hint empty-cards">Aucune carte dans les albums publics pour l’instant.</p>
       } @else {
-        <ul class="cards">
+        <ul class="cards cv-stagger">
           @for (card of r.cards; track card.id) {
-            <li><app-card-tile [card]="card" /></li>
+            <li [style.--i]="$index"><app-card-tile [card]="card" /></li>
           }
         </ul>
       }
@@ -31,17 +67,20 @@
   </section>
 
   <section class="block" aria-labelledby="recent-albums-title">
-    <h2 id="recent-albums-title">
-      <mat-icon aria-hidden="true">collections_bookmark</mat-icon>
-      Nouveaux albums
-    </h2>
+    <div class="block-head">
+      <h2 id="recent-albums-title">
+        <mat-icon aria-hidden="true">collections_bookmark</mat-icon>
+        Nouveaux albums
+      </h2>
+      <a mat-button routerLink="/search" class="see-all">Tout voir</a>
+    </div>
     @if (recent(); as r) {
       @if (r.albums.length === 0) {
         <p class="hint empty-albums">Aucun album public pour l’instant.</p>
       } @else {
-        <ul class="albums">
+        <ul class="albums cv-stagger">
           @for (album of r.albums; track album.id) {
-            <li><app-album-cover [album]="album" [owner]="album.owner" /></li>
+            <li [style.--i]="$index"><app-album-cover [album]="album" [owner]="album.owner" /></li>
           }
         </ul>
       }
@@ -68,9 +107,9 @@
       } @else if (a.items.length === 0) {
         <p class="hint empty-activity">Rien de neuf du côté de tes amis pour l’instant.</p>
       } @else {
-        <ul class="activity">
+        <ul class="activity cv-stagger">
           @for (item of a.items; track item.id) {
-            <li class="event" [attr.data-type]="item.type">
+            <li class="event" [attr.data-type]="item.type" [style.--i]="$index">
               <app-avatar [name]="item.actor.name" [image]="item.actor.avatar" [size]="36" />
               <div class="body">
                 <p class="sentence">

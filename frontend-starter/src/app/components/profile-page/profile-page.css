@@ -51,7 +51,7 @@ mat-progress-bar { margin-top: 0.75rem; }
 }
 .choice img { width: 100%; aspect-ratio: 63 / 88; object-fit: cover; border-radius: 6px; }
 .choice span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.choice:hover, .choice:focus-visible { border-color: rgb(201 162 77 / 0.45); outline: none; }
-.choice.selected { border-color: var(--mat-sys-primary); background: rgb(201 162 77 / 0.1); }
+.choice:hover, .choice:focus-visible { border-color: var(--cv-gold-line); outline: none; }
+.choice.selected { border-color: var(--mat-sys-primary); background: var(--cv-gold-faint); }
 
 .submit { display: flex; justify-content: flex-end; }

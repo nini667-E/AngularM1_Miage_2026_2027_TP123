@@ -5,9 +5,23 @@ figure img {
   aspect-ratio: 63 / 88;
   object-fit: cover;
   border-radius: 14px;
-  box-shadow: 0 16px 36px rgb(0 0 0 / 0.55);
+  box-shadow: 0 16px 36px var(--cv-shadow-strong);
 }
-.photo { border: 1px solid rgb(201 162 77 / 0.5); }
+.photo { border: 1px solid var(--cv-gold-line); }
+/* À l'ouverture, la carte se retourne (étape 8), puis l'image officielle
+   arrive à côté. Désactivé si le système demande moins d'animations
+   (règle globale de styles.css). */
+figure:first-child img { animation: cv-flip 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+figure:nth-child(2) img { animation: cv-slide 520ms 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes cv-flip {
+  from { transform: perspective(900px) rotateY(-100deg) scale(0.9); opacity: 0; }
+  60% { opacity: 1; }
+  to { transform: none; }
+}
+@keyframes cv-slide {
+  from { transform: translateX(-24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
 .official { opacity: 0.92; }
 figcaption { color: var(--mat-sys-on-surface-variant); font: var(--mat-sys-label-medium); }
 

@@ -1,7 +1,7 @@
 import { bootstrapApplication } from "@angular/platform-browser";
 import { provideAnimationsAsync } from "@angular/platform-browser/animations/async";
 import { provideHttpClient, withInterceptors, withXhr } from "@angular/common/http";
-import { provideRouter, TitleStrategy } from "@angular/router";
+import { provideRouter, TitleStrategy, withViewTransitions } from "@angular/router";
 import { MatPaginatorIntl } from "@angular/material/paginator";
 import { MAT_ICON_DEFAULT_OPTIONS } from "@angular/material/icon";
 import { AppComponent } from './app/components/app/app';
@@ -12,7 +12,8 @@ import { CardVaultTitleStrategy } from './app/shared/utils/page-title';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideRouter(routes),
+    // withViewTransitions : fondu entre les pages (étape 8), si le navigateur le permet.
+    provideRouter(routes, withViewTransitions()),
     // withXhr() : depuis Angular 22, HttpClient utilise fetch par défaut, et
     // fetch ne sait pas suivre la progression d'un envoi (Mission 6, TP3).
     provideHttpClient(withXhr(), withInterceptors([authInterceptor])),

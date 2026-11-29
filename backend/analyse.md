@@ -880,3 +880,5 @@ Les autres flux sociaux (étapes 5 à 7) seront ajoutés au fil des étapes de l
 - **17/11/2026** — V2, étape 8 : profils (`bio` et `avatar` sur `User`,
   `readProfileInput`, `publicUser` avec avatar, `GET /api/users/:id` et
   `/albums`), 142 tests (§1, §1.2, §2.1, §4.11).
+- **29/11/2026** — V2, étape 8 (partie 2), refonte du design : aucun
+  changement côté serveur (ni route, ni modèle), 142 tests inchangés.

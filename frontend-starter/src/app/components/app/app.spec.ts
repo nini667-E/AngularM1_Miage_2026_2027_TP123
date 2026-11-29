@@ -162,4 +162,31 @@ describe('AppComponent (barre du haut)', () => {
     fixture.detectChanges();
     expect(albumsLink().classList.contains('active')).toBe(false);
   });
+
+  it('mobile (étape 8) : barre du bas avec Accueil, Albums, Recherche, Amis et Profil (ma page)', () => {
+    localStorage.setItem('gpc_token', 'jwt-de-test');
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    httpMock.expectOne('/api/users/me').flush({ id: 'u1', name: 'Sacha', email: 's@x', bio: '', avatar: null, createdAt: '' });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+
+    const tabs = Array.from(el.querySelectorAll('nav.tabbar a'));
+    expect(tabs.map((a) => a.querySelector(':scope > span')?.textContent?.trim())).toEqual(['Accueil', 'Albums', 'Recherche', 'Amis', 'Profil']);
+    expect(tabs.map((a) => a.getAttribute('href'))).toEqual(['/', '/albums', '/search', '/friends', '/users/u1']);
+    expect(el.querySelector('main')?.classList.contains('with-tabbar')).toBe(true);
+  });
+
+  it('visiteur : pas de barre du bas', () => {
+    const el = render();
+    expect(el.querySelector('nav.tabbar')).toBeNull();
+    expect(el.querySelector('main')?.classList.contains('with-tabbar')).toBe(false);
+  });
+
+  it('thème clair seul (29/11/2026) : aucun choix d’apparence, ni connecté ni visiteur', () => {
+    const visitor = render();
+    expect(visitor.textContent ?? '').not.toContain('Apparence');
+    expect(visitor.querySelector('.theme-button')).toBeNull();
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+  });
 });

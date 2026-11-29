@@ -8,7 +8,7 @@
   margin-bottom: 2rem;
   padding: 1.5rem;
   background:
-    radial-gradient(circle at 15% 20%, rgb(201 162 77 / 0.12), transparent 55%),
+    radial-gradient(circle at 15% 20%, var(--cv-gold-faint), transparent 55%),
     var(--cv-surface);
   border: 1px solid var(--cv-border);
   border-radius: 18px;
@@ -38,7 +38,7 @@
 }
 .stats li {
   padding: 0.25rem 0.75rem;
-  border: 1px solid rgb(201 162 77 / 0.35);
+  border: 1px solid var(--cv-gold-line);
   border-radius: 999px;
   font: var(--mat-sys-label-large);
 }

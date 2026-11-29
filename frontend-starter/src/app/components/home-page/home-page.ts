@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
@@ -11,6 +11,7 @@ import { DiscoverService } from '../../shared/services/discover.service';
 import { AlbumCoverComponent } from '../../shared/components/album-cover/album-cover';
 import { CardTileComponent } from '../../shared/components/card-tile/card-tile';
 import { AvatarComponent } from '../../shared/components/avatar/avatar';
+import { TiltDirective } from '../../shared/directives/tilt';
 import { serverErrorMessage } from '../../shared/utils/http-error';
 
 /**
@@ -20,7 +21,7 @@ import { serverErrorMessage } from '../../shared/utils/http-error';
  * l'autre de s'afficher.
  */
 @Component({
-  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatProgressBarModule, AlbumCoverComponent, CardTileComponent, AvatarComponent],
+  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, MatProgressBarModule, AlbumCoverComponent, CardTileComponent, AvatarComponent, TiltDirective],
   templateUrl: './home-page.html',
   styleUrl: './home-page.css',
 })
@@ -32,6 +33,8 @@ export class HomePageComponent {
   readonly recentError = signal('');
   readonly activity = signal<ActivityResponse | null>(null);
   readonly activityError = signal('');
+  /** La pièce du moment (étape 8) : la dernière carte ajoutée dans un album public. */
+  readonly featured = computed(() => this.recent()?.cards[0] ?? null);
 
   constructor() {
     this.discoverService.recent().subscribe({

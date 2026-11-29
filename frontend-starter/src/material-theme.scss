@@ -1,4 +1,5 @@
-// Thème Angular Material de Card Vault (V2, étape 1) : sombre, or / bleu nuit.
+// Thème Angular Material de Card Vault (V2, étape 1) : or / bleu nuit ;
+// affiché en clair depuis l'étape 8 (29/11/2026).
 // mat.theme() génère les variables CSS --mat-sys-* utilisées par tous les
 // composants Material (Material 3). Doc : https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
@@ -16,15 +17,19 @@ html {
       primary: cv.$primary-palette,
       tertiary: cv.$tertiary-palette,
     ),
-    typography: Roboto,
+    // Étape 8 : Fraunces (empattements) pour les titres Material (« brand »),
+    // Roboto pour le texte (« plain »).
+    typography: (
+      plain-family: Roboto,
+      brand-family: 'Fraunces',
+    ),
     density: 0,
   ));
 }
 
 body {
-  // mat.theme() produit des couleurs light-dark() : c'est color-scheme qui
-  // choisit la version sombre pour toute l'application.
-  color-scheme: dark;
+  // mat.theme() produit des couleurs light-dark() : color-scheme (light sur
+  // :root, dark sur les objets en cuir .cv-leather, voir styles.css) choisit.
   margin: 0;
   min-height: 100%;
   color: var(--mat-sys-on-surface);

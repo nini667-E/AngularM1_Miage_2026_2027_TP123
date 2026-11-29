@@ -101,4 +101,9 @@ describe('AlbumCoverComponent', () => {
     expect(el.querySelector('.comments')?.getAttribute('aria-label')).toBe('1 commentaire');
     expect((el.querySelector('.likes')?.textContent ?? '').trim()).toContain('3');
   });
+
+  it('couverture en cuir (classe cv-leather) : elle reste sombre sur la page claire', () => {
+    render({});
+    expect(el.querySelector('.cover')?.classList.contains('cv-leather')).toBe(true);
+  });
 });

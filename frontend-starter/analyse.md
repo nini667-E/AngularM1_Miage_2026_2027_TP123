@@ -736,6 +736,46 @@ de profil le remplacent par le titre de l'album ou par le pseudo
 - « Mes albums » est en correspondance exacte (`exact: true`) : il n'est
   plus surligné sur la page d'un album.
 
+
+### 4.13 Refonte du design (étape 8, partie 2, 29/11/2026)
+
+> **Mise à jour (29/11/2026)** : le thème sombre a été retiré.
+> `ThemeService` et le menu « Apparence » décrits ci-dessous n'existent
+> plus ; l'application est toujours claire, et les objets en cuir restent
+> sombres grâce à la classe globale `.cv-leather` (§6).
+
+**`ThemeService`** (supprimé, pour mémoire) (`shared/services/theme.service.ts`) :
+- un Signal `preference` : `'dark'` (défaut), `'light'` ou `'system'` ;
+- un `effect()` pose la valeur sur `<html data-theme>` et la mémorise dans
+  `localStorage` (clé `cv_theme`), dans un `try/catch` : si le stockage est
+  indisponible, le choix vaut pour la session ;
+- au démarrage, une valeur inconnue ou illisible ramène au sombre.
+
+**`TiltDirective`** (`[cvTilt]`, `shared/directives/tilt.ts`) :
+- sur `pointermove`, elle calcule la position du pointeur dans l'élément et
+  pose deux variables CSS, `--rx` et `--ry` (en degrés, 8 au plus par
+  défaut, réglable : `[cvTilt]="12"`) ;
+- la feuille de style de l'élément s'en sert dans son `transform` : la
+  directive ne touche à aucun style d'affichage ;
+- rien pour le tactile ou le stylet (`pointerType`), ni si le système
+  demande de réduire les animations ; remise à plat en sortie.
+- utilisée par les pochettes du classeur, les tuiles de carte et la vitrine
+  de l'Accueil.
+
+**Barre du haut** (`AppComponent`) :
+- menu « Apparence » (`menuitemradio`, coche sur le choix actif), dans le
+  menu du profil ou en bouton pour un visiteur ;
+- sur mobile, `nav.tabbar` en bas de l'écran (Signal calculé `tabs` : les
+  liens principaux, « Mes albums » raccourci en « Albums », plus « Profil »
+  vers ma page) ; le menu burger a disparu.
+
+**Accueil** : Signal calculé `featured` = la première carte des récents (la
+plus récente), affichée en vitrine si elle existe.
+
+**Animations sans code** : `.cv-stagger` (apparition en cascade, rang de
+l'élément dans `--i`), transitions entre pages par
+`withViewTransitions()` dans `main.ts`, retournement dans le zoom.
+
 ---
 
 ## 5. Formulaires réactifs — pattern commun
@@ -788,6 +828,21 @@ FormGroup/FormControl (typé, nonNullable) --template [formGroup]/formControlNam
 - `proxy.conf.json` redirige `/api` vers `http://localhost:3000` en
   développement : chemins relatifs (`/api/...`) dans les services, pas de
   problème CORS. Aucun `environment.ts`.
+- **Deux thèmes (V2, étape 8, 29/11/2026)** : les couleurs de
+  `styles.css` sont des variables `light-dark(clair, sombre)` ;
+  `color-scheme` est déduit de `html[data-theme]` (posé par
+  `ThemeService`), et Material 3 suit. `color-scheme: dark` n'est plus sur
+  `body` mais sur `:root` par défaut. Le cuir (couvertures, bandeau
+  d'album) force `color-scheme: dark` : il reste sombre dans les deux
+  thèmes. Titres en *Fraunces* (`brand-family` de la typographie
+  Material). Animations coupées sous `prefers-reduced-motion`.
+- **Thème clair seul (29/11/2026)** : chaque variable n'a plus que sa
+  valeur claire, `color-scheme: light` sur `:root`, plus de `data-theme`.
+  La classe globale `.cv-leather` (couverture, bandeau d'album) remet
+  `color-scheme: dark`, pour que les couleurs Material `light-dark()` des
+  boutons et puces posés sur le cuir prennent leur version sombre, et
+  redéfinit les teintes d'or (dont le dégradé `--cv-gold`, recalculé sur
+  `:root, .cv-leather`).
 
 ---
 
@@ -964,3 +1019,10 @@ mini projet.
   `CardVaultTitleStrategy`, `NotFoundPageComponent`, liens vers les
   profils, compteurs sur les couvertures, « Mes albums » en correspondance
   exacte, 200 tests (§1.2, §2.2, §4.12, §7).
+- **29/11/2026** — V2, étape 8 (partie 2) : refonte du design.
+  `ThemeService`, `TiltDirective`, barre du bas sur mobile, menu
+  Apparence, vitrine de l'Accueil, couleurs en variables `light-dark()`,
+  214 tests (§4.13, §6).
+- **29/11/2026** — V2, étape 8 (partie 2), suite : thème sombre retiré
+  (`ThemeService` et menu Apparence supprimés), classe `.cv-leather`,
+  212 tests (§4.13, §6).

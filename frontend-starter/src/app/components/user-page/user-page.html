@@ -73,9 +73,9 @@
           {{ p.relation === 'self' ? 'Tu n’as pas encore d’album.' : p.name + ' n’a pas encore d’album que tu peux voir.' }}
         </p>
       }
-      <ul class="grid">
+      <ul class="grid cv-stagger">
         @for (album of albums(); track album.id) {
-          <li><app-album-cover [album]="album" /></li>
+          <li [style.--i]="$index"><app-album-cover [album]="album" /></li>
         }
       </ul>
       @if (total() > perPage) {

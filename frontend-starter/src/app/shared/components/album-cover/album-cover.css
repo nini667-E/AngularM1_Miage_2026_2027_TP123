@@ -9,34 +9,59 @@
   background: var(--cv-surface);
   border: 1px solid var(--cv-border);
   border-radius: 16px;
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  box-shadow: 0 4px 12px var(--cv-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 .album:hover,
 .album:focus-visible {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--mat-sys-primary) 55%, transparent);
-  box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+  transform: translateY(-4px);
+  border-color: var(--cv-gold-line);
+  box-shadow: 0 16px 34px var(--cv-shadow-strong);
   outline: none;
 }
 
-/* Couverture façon classeur : cuir sombre teinté par le type, dos à gauche,
-   liseré doré. */
+/* Couverture façon classeur de collection (étape 8) : cuir teinté par le
+   type, coutures dorées, coins protégés, dos à anneaux. Objet sombre sur
+   la page claire : classe globale .cv-leather (styles.css). */
 .cover {
   position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
   background:
-    radial-gradient(circle at 60% 40%, color-mix(in srgb, var(--album-color) 35%, transparent), transparent 65%),
-    linear-gradient(160deg, color-mix(in srgb, var(--album-color) 25%, #141a2c), #0b0f1b);
-  box-shadow: inset 0 0 0 1px rgb(201 162 77 / 0.25);
+    radial-gradient(circle at 60% 40%, color-mix(in srgb, var(--album-color) 38%, transparent), transparent 65%),
+    linear-gradient(160deg, color-mix(in srgb, var(--album-color) 26%, var(--cv-leather)), color-mix(in srgb, var(--cv-leather) 85%, black));
+}
+/* Coutures. */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 7px 7px 7px 22px;
+  border: 1.5px dashed rgb(226 189 102 / 0.42);
+  border-radius: 8px;
+  pointer-events: none;
+}
+/* Coins protégés (métal doré), en haut et en bas à droite. */
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(225deg, #c9a24d 0 14px, transparent 14px) top right / 22px 22px no-repeat,
+    linear-gradient(315deg, #c9a24d 0 14px, transparent 14px) bottom right / 22px 22px no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
 }
 .spine {
   position: absolute;
   inset: 0 auto 0 0;
-  width: 14px;
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(255 255 255 / 0.04));
-  border-right: 1px solid rgb(201 162 77 / 0.35);
+  width: 16px;
+  background:
+    radial-gradient(circle at 50% 22%, #d8d1c3 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 50%, #d8d1c3 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 78%, #d8d1c3 0 3px, transparent 4px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(255 255 255 / 0.05));
+  border-right: 1px solid rgb(226 189 102 / 0.4);
 }
 .emblem-logo {
   max-width: 62%;
@@ -60,6 +85,7 @@
   place-items: center;
   width: 32px;
   height: 32px;
+  z-index: 1;
   color: var(--mat-sys-on-surface);
   background: rgb(13 18 32 / 0.75);
   border-radius: 50%;
@@ -71,10 +97,12 @@ h3 {
   margin: 0;
   overflow: hidden;
   font: var(--mat-sys-title-medium);
+  font-family: var(--cv-font-display);
+  font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.owner { margin: 0.15rem 0 0; color: var(--mat-sys-primary); font: var(--mat-sys-label-large); }
+.owner { margin: 0.15rem 0 0; color: var(--cv-gold-solid); font: var(--mat-sys-label-large); }
 .count { margin: 0.2rem 0 0.6rem; color: var(--mat-sys-on-surface-variant); }
 
 .sr-only {
@@ -89,5 +117,5 @@ h3 {
 .count { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .reaction { display: inline-flex; align-items: center; gap: 0.2rem; font: var(--mat-sys-label-large); }
 .reaction mat-icon { width: 16px; height: 16px; font-size: 16px; font-variation-settings: 'FILL' 1; }
-.likes mat-icon { color: #ff6b8b; }
-.comments mat-icon { color: var(--mat-sys-primary); }
+.likes mat-icon { color: var(--cv-like); }
+.comments mat-icon { color: var(--cv-gold-solid); }

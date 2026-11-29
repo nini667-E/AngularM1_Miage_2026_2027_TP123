@@ -28,7 +28,7 @@ import { Component, computed, input } from '@angular/core';
       overflow: hidden;
       border-radius: 50%;
       background: var(--cv-gold);
-      box-shadow: 0 0 0 2px rgb(201 162 77 / 0.55);
+      box-shadow: 0 0 0 2px var(--cv-gold-line);
     }
     /* L'illustration est dans le haut d'une carte : on cadre sur elle. */
     img {

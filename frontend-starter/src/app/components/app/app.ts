@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatBadgeModule } from '@angular/material/badge';
@@ -37,8 +37,8 @@ export class AppComponent {
   /** Invitations d'amis reçues en attente : badge sur « Amis » (étape 4). */
   protected readonly pending = this.friendService.receivedCount;
 
-  // Liens de la navigation principale, partagés entre la barre (écran
-  // large) et le menu « burger » (mobile) pour ne les écrire qu'une fois.
+  // Liens de la navigation principale : barre du haut (écran large) et,
+  // complétés par « Profil », barre du bas (mobile, étape 8).
   protected readonly links = [
     { path: '/', label: 'Accueil', icon: 'home', exact: true },
     // exact : sur l'album d'un autre, « Mes albums » n'est pas surligné (étape 8).
@@ -46,6 +46,12 @@ export class AppComponent {
     { path: '/search', label: 'Recherche', icon: 'search', exact: false },
     { path: '/friends', label: 'Amis', icon: 'group', exact: false },
   ];
+
+  /** Barre du bas (mobile) : les liens principaux, plus ma page de collectionneur. */
+  protected readonly tabs = computed(() => [
+    ...this.links.map((link) => (link.path === '/albums' ? { ...link, label: 'Albums' } : link)),
+    { path: `/users/${this.auth.currentUser()?.id ?? ''}`, label: 'Profil', icon: 'person', exact: true },
+  ]);
 
   constructor() {
     if (this.auth.token()) {

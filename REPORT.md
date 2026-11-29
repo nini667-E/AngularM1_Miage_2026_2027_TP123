@@ -66,7 +66,7 @@ catalogue officiel, respecte le thème de l'album.
 ## 3. Interfaces (point 2 du sujet)
 
 Interface en **Angular Material** au maximum, thème **sombre or / bleu
-nuit** (reflet or métallique, une couleur par type). Le thème « holo »
+nuit** (clair depuis le 29/11/2026, voir ci-dessous) (reflet or métallique, une couleur par type). Le thème « holo »
 violet / cyan choisi d'abord a été abandonné le 01/11/2026 après essai :
 jugé trop « généré par IA », trop générique.
 
@@ -84,6 +84,18 @@ jugé trop « généré par IA », trop générique.
 Mise en valeur des images : cadre au format d'une carte (63 × 88), coins
 arrondis, reflet au survol, zoom en fenêtre, squelettes de
 chargement, emplacements vides façon pochettes de classeur.
+
+**Refonte du design (29/11/2026).** Direction « classeur de collection » :
+couvertures et bandeau d'album en cuir cousu, page à anneaux, pochettes
+avec reflet plastique, titres en *Fraunces* (police à empattements).
+**Thème clair** (papier ivoire et or) : un choix entre clair et sombre a
+été essayé, puis le sombre a été retiré le même jour à la demande de
+l'utilisateur ; seuls les objets en cuir restent sombres. Sur l'Accueil, « La
+pièce du moment » met en vitrine la dernière carte publique. Sur mobile, une
+**barre de navigation en bas de l'écran** remplace le menu. Animations :
+inclinaison des cartes qui suit la souris, apparition en cascade,
+retournement dans le zoom, transitions entre pages ; toutes coupées si le
+système demande de réduire les animations.
 
 ## 4. Choix techniques (point 3 du sujet)
 
@@ -147,7 +159,7 @@ réponse prête à afficher. 4) Une seule adresse (`/api`) pour Angular.
 | 5 | Partage et arrêt du partage | ✅ 02/11/2026 |
 | 6 | Likes et commentaires | ✅ 02/11/2026 |
 | 7 | Découverte : récents, activité, recherche | ✅ 11/11/2026 |
-| 8 | Profil, finitions, check-up, tag `v2.0` | profil et finitions ✅ 17/11/2026 ; check-up et livraison à faire |
+| 8 | Profil, finitions, design, check-up, tag `v2.0` | profil et finitions ✅ 17/11/2026 ; refonte du design ✅ 29/11/2026 ; check-up et livraison à faire |
 
 Chaque étape comprend : backend (+ `API_CONTRACT.md`), tests backend,
 frontend, tests frontend, build, vérification dans le navigateur,
@@ -169,6 +181,8 @@ Détail (tableaux attendu / observé) : [Tests.md](Tests.md), section V2.
 | 6, réponses du propriétaire (02/11/2026) | 118/118 | 153/153 | ✅ | ✅ 14 vérifications |
 | 7 (11/11/2026) | 131/131 (11 fichiers) | 173/173 (27 fichiers) | ✅ | ✅ 21 vérifications, 3 comptes |
 | 8, profil et finitions (17/11/2026) | 142/142 (12 fichiers) | 200/200 (32 fichiers) | ✅ | ✅ 27 vérifications, 3 comptes |
+| 8, refonte du design (29/11/2026) | 142/142 (inchangé) | 214/214 (34 fichiers) | ✅ | ✅ 7 vérifications, 2 thèmes, écran large et mobile |
+| 8, thème clair seul (29/11/2026) | 142/142 (inchangé) | 212/212 (33 fichiers) | ✅ | ✅ 5 vérifications |
 
 **Méthode.** Les tests frontend simulent le backend
 (`provideHttpClientTesting()`) ; les tests backend n'utilisent pas MongoDB
@@ -237,3 +251,11 @@ d'un côté, pas de l'autre) : défaut corrigé et données recalculées. La
 vérification croisée a demandé 5 tests de plus. Elle a aussi rappelé
 qu'un bug qui casse la compilation n'est pas « détecté » par un test : il
 faut le réécrire pour qu'il compile.
+
+**Enseignement de la refonte du design (29/11/2026).** Les 15 bugs
+introduits volontairement ont tous été détectés dès le premier passage.
+Mais les deux défauts réels de la refonte (une ombre coupée, une coche mal
+placée) n'étaient visibles que sur les captures : pour l'apparence, la
+vérification dans un vrai navigateur reste indispensable. Avoir regroupé
+les couleurs en variables `light-dark()` a rendu le thème clair possible
+sans dupliquer une seule feuille de style.

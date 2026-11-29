@@ -1,17 +1,54 @@
-/* Styles globaux de Card Vault (V2, étape 1).
+/* Styles globaux de Card Vault (V2, étape 1, refonte à l'étape 8).
    Le thème des composants vient d'Angular Material (material-theme.scss) ;
-   ce fichier ne garde que l'identité visuelle propre à l'application. */
+   ce fichier garde l'identité visuelle propre à l'application.
+
+   Thème (étape 8, 29/11/2026) : clair, papier ivoire et or. Un thème
+   sombre au choix a été essayé puis retiré : chaque couleur n'a plus
+   qu'une valeur. Seuls les objets en cuir restent sombres (.cv-leather). */
 
 :root {
-  /* Fond « bleu nuit » et surfaces légèrement plus claires. */
-  --cv-bg: #0d1220;
-  --cv-surface: #161d33;
-  --cv-surface-high: #1f2843;
-  --cv-border: rgb(255 255 255 / 0.08);
+  color-scheme: light;
 
-  /* Reflet « or métallique » : réutilisé par les cartes (étape 3), le
-     logo, l'avatar et les titres. Le bleu est réservé aux accents unis. */
-  --cv-gold: linear-gradient(115deg, #b08a3e 0%, #d6b05a 25%, #f3d98b 45%, #fff3d1 52%, #e2bd66 62%, #b8913f 100%);
+  /* Fonds et surfaces : papier ivoire. */
+  --cv-bg: #f3ece0;
+  --cv-surface: #fffaf1;
+  --cv-surface-high: #efe5d3;
+  --cv-sunken: #e6dcc8;
+  --cv-border: rgb(70 50 20 / 0.14);
+  /* Surface translucide (barre du haut, pastilles posées sur une image). */
+  --cv-glass: rgb(255 250 241 / 0.86);
+  /* Teinte très légère : fond des bulles de commentaire, lignes de listes. */
+  --cv-tint: rgb(70 50 20 / 0.04);
+
+  /* Or : liserés, teintes légères, couleur unie (assez foncé pour rester
+     lisible sur le papier). */
+  --cv-gold-line: rgb(140 104 36 / 0.45);
+  --cv-gold-faint: rgb(140 104 36 / 0.08);
+  --cv-gold-solid: #94701f;
+  /* Reflet « or métallique » (logo, titres, avatar), en six étapes. */
+  --cv-gold-1: #7d5a17;
+  --cv-gold-2: #a67c25;
+  --cv-gold-3: #c99a3a;
+  --cv-gold-4: #dcb456;
+  --cv-gold-5: #a87c22;
+  --cv-gold-6: #7a5716;
+
+  /* Ombres douces, teintées de brun. */
+  --cv-shadow: rgb(70 45 10 / 0.16);
+  --cv-shadow-strong: rgb(70 45 10 / 0.28);
+
+  /* Objets du classeur : cuir sombre des couvertures (teinté par le type),
+     anneaux métalliques. */
+  --cv-leather: #241812;
+  --cv-ring: linear-gradient(90deg, #6f6a62, #e8e2d6 45%, #b7afa2 60%, #5d584f);
+
+  /* Rose des likes, vert des messages de réussite. */
+  --cv-like: #d6336c;
+  --cv-ok-text: #1d6b51;
+  --cv-ok-bg: rgb(31 122 92 / 0.12);
+
+  /* Polices : Fraunces (à empattements) pour les titres, Roboto pour le texte. */
+  --cv-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
 
   /* Couleurs des 11 types de cartes (noms TCGdex en français), pour les
      badges et les thèmes d'albums (étapes 2 et 3). */
@@ -28,14 +65,60 @@
   --cv-type-incolore: #d8d4cb;
 }
 
+/* Objets en cuir (couverture d'album, bandeau de la page d'album) : ils
+   restent sombres sur le papier clair. color-scheme: dark donne aux
+   composants Material qu'ils contiennent (boutons, puces) leurs couleurs
+   sombres ; l'or, lui, reçoit ici des teintes claires, lisibles sur le cuir. */
+.cv-leather {
+  color-scheme: dark;
+  --cv-gold-line: rgb(201 162 77 / 0.38);
+  --cv-gold-faint: rgb(201 162 77 / 0.09);
+  --cv-gold-solid: #e2bd66;
+  --cv-gold-1: #b08a3e;
+  --cv-gold-2: #d6b05a;
+  --cv-gold-3: #f3d98b;
+  --cv-gold-4: #fff3d1;
+  --cv-gold-5: #e2bd66;
+  --cv-gold-6: #b8913f;
+}
+
+/* Dégradé or, recalculé là où ses étapes changent (sur le cuir). */
+:root, .cv-leather {
+  --cv-gold: linear-gradient(115deg, var(--cv-gold-1) 0%, var(--cv-gold-2) 25%, var(--cv-gold-3) 45%, var(--cv-gold-4) 52%, var(--cv-gold-5) 62%, var(--cv-gold-6) 100%);
+}
+
 * { box-sizing: border-box; }
 
 body {
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgb(201 162 77 / 0.10), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgb(74 120 194 / 0.06), transparent 60%),
+    radial-gradient(1200px 600px at 10% -10%, var(--cv-gold-faint), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgb(74 120 194 / 0.05), transparent 60%),
     var(--cv-bg);
   background-attachment: fixed;
+}
+
+/* Titres en Fraunces (les composants Material utilisent déjà la police
+   « brand » du thème pour les grands titres). */
+h1, h2, .cv-display { font-family: var(--cv-font-display); letter-spacing: -0.01em; }
+
+/* Animations (étape 8) : apparition en cascade des grilles et listes
+   (classe .cv-stagger, index dans --i) ; rien si le système demande de
+   réduire les animations. */
+@keyframes cv-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.cv-stagger > * { animation: cv-rise 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(min(var(--i, 0), 12) * 45ms); }
+
+/* Fondu entre les pages (View Transitions, activées dans main.ts). */
+::view-transition-old(root) { animation: 160ms ease both cv-fade-out; }
+::view-transition-new(root) { animation: 220ms ease both cv-fade-in; }
+@keyframes cv-fade-out { to { opacity: 0; } }
+@keyframes cv-fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 
 a { color: var(--mat-sys-primary); }
@@ -62,6 +145,8 @@ a { color: var(--mat-sys-primary); }
 .cv-page-title {
   margin: 0 0 1.5rem;
   font: var(--mat-sys-headline-medium);
+  font-family: var(--cv-font-display);
+  font-weight: 600;
 }
 
 .error { color: var(--mat-sys-error); }

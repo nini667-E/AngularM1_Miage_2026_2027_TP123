@@ -142,4 +142,22 @@ describe('HomePageComponent (Accueil)', () => {
     expect(text('.recent-error')).toContain('Impossible de charger les nouveautés');
     expect(el.querySelectorAll('.event').length).toBe(1);
   });
+
+  it('pièce du moment (étape 8) : la dernière carte en vitrine, vers son album et son collectionneur', () => {
+    flush({ cards: [{ ...card('c1', 'Mewtwo'), photo: { thumb: '/t', full: '/mewtwo/full' } } as DiscoveredCard, card('c2', 'Alakazam')], albums: [] });
+
+    expect(text('.hero .hero-name')).toBe('Mewtwo');
+    expect(el.querySelector('.hero-card img')?.getAttribute('src')).toBe('/mewtwo/full');
+    expect(el.querySelector('.hero-card')?.getAttribute('href')).toBe('/albums/a1');
+    expect(el.querySelector('.hero-owner')?.getAttribute('href')).toBe('/users/u2');
+    expect(text('.hero-where').replace(/\s+/g, ' ')).toContain('Rangée dans Les Psy d’Ondine par');
+    // Avatar (initiale « O ») puis le pseudo.
+    expect(text('.hero-owner app-avatar').trim()).toBe('O');
+    expect(text('.hero-owner').replace(/\s+/g, ' ').trim()).toBe('O Ondine');
+  });
+
+  it('pièce du moment : absente tant qu’aucune carte publique n’existe', () => {
+    flush({ cards: [], albums: [] });
+    expect(el.querySelector('.hero')).toBeNull();
+  });
 });
