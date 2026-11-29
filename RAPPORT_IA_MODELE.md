@@ -3574,3 +3574,11 @@ crochets).** Entre-temps : « renvoie moi les logs des comptes de test »,
 - Pourquoi un bug qui ne compile pas ne prouve rien.
 - D'où venait l'erreur `querySrv EBADRESP`, et comment la contourner
   sans toucher au code.
+
+**Complément (17/11/2026).** Prompt : « arrete les serveurs en attendant
+et netoie tout ce qui concerne lee dns je vais eviter a l avenir de
+travailler en partage de connexion ». Serveurs arrêtés ; scripts
+temporaires du contournement DNS (et du recalcul des compteurs) supprimés
+du dossier temporaire ; note de dépannage retirée du README. Le diagnostic
+reste décrit ci-dessus et dans `compte-rendu/V2.md`, comme trace de ce qui
+s'est passé.
