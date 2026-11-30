@@ -6,6 +6,48 @@ qui peut les voir, et échange avec ses amis. Version actuelle : **V2**,
 livrée le 29/11/2026 (tag `v2.0`)
 (mini projet TP4 à TP6), voir [REPORT.md](REPORT.md).
 
+> 🎬 **Vidéo de démonstration** : [LIEN_VIDEO_A_REMPLACER](LIEN_VIDEO_A_REMPLACER)
+> — le réseau social en action (inscription, albums, ajout de cartes, amis,
+> partage, likes et commentaires), puis le côté technique (requêtes HTTP,
+> JWT, URL signées, logs du serveur).
+
+| Accueil | Album en classeur |
+|---|---|
+| ![Accueil de Card Vault](compte-rendu/captures/v2-etape8-design-accueil-clair.png) | ![Classeur 3×3 d'un album](compte-rendu/captures/v2-etape8-design-classeur-clair.png) |
+
+## Ce qui rend Card Vault original
+
+- **De vraies photos reliées au catalogue officiel.** Chaque carte associe
+  la photo de *ma* carte (recadrée et redressée dans le navigateur) à la
+  carte correspondante de l'API [TCGdex](https://tcgdex.dev) : nom,
+  catégorie, rareté, extension et image officielle viennent du catalogue.
+- **Des albums à thème qui se vérifient.** Un album peut avoir un type
+  (Feu, Psy…), une série et une extension : le serveur refuse un Pokémon
+  d'un autre type, mais accepte toujours les Dresseurs et les Énergies
+  neutres, comme dans un vrai deck.
+- **Un classeur, pas une liste.** Pages de 3×3 pochettes avec reflet
+  plastique, couvertures en cuir cousu, cartes qui s'inclinent sous la
+  souris et se retournent dans le zoom ; animations coupées si le système
+  demande de les réduire. Barre de navigation en bas de l'écran sur mobile.
+- **Un vrai réseau social, avec des règles de confidentialité.** Albums
+  publics ou privés, partage ami par ami et **arrêt du partage** à tout
+  moment, likes et commentaires réservés aux amis, fil d'activité des amis
+  qui ne montre que ce que je peux voir.
+- **Des photos protégées sans JWT dans l'URL.** Les images sont servies par
+  des **URL signées qui expirent** (`/api/images/…?exp=…&sig=…`) : une
+  balise `<img>` peut les afficher, mais un lien copié ne marche pas
+  longtemps. Les photos sont converties en WebP (miniature + grande taille).
+- **Une recherche sans casse ni accents**, sur les albums et les cartes, avec
+  filtres type / série / extension / catégorie, limitée à ce que
+  l'utilisateur a le droit de voir.
+- **Testé sérieusement.** 147 tests backend et 212 tests frontend ; pour les
+  fonctionnalités sensibles, le code a été volontairement cassé
+  (« mutants ») pour vérifier que les tests le détectent
+  (voir [Tests.md](Tests.md)).
+- **Un usage de l'IA documenté.** Chaque échange avec l'assistant (Claude
+  Code) est consigné : prompts recopiés tels quels, plans, erreurs trouvées
+  ([RAPPORT_IA_MODELE.md](RAPPORT_IA_MODELE.md)).
+
 La **V1** (TP1 à TP3, tag `v1.0`) était *Guitar Practice Cloud*, une
 bibliothèque de pistes audio pour guitaristes ; la V2 en réutilise le socle
 (authentification, upload avec progression, composants Material).
@@ -83,7 +125,9 @@ npm start          # http://localhost:4200
 
 Le proxy de développement (`proxy.conf.json`) redirige `/api` vers le
 backend. Compte de démonstration créé automatiquement :
-`demo@example.com` / `Demo1234!`.
+`demo@example.com` / `Demo1234!` (dans la base de la vidéo, ce compte
+s'appelle **Ondine** et possède déjà trois albums ; sur une base neuve, il
+est vide).
 
 ### Tests
 

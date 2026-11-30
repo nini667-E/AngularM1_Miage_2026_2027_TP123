@@ -3800,3 +3800,51 @@ du check-up, push de `V2`, `git merge --ff-only V2` sur `main`, tag annoté
 **Ce que je sais expliquer sans l'agent.** La différence entre une fusion
 en avance rapide et un commit de fusion ; pourquoi un tag annoté pour une
 version livrée.
+
+### Entrée V2.12 — Préparation de la vidéo de démonstration (30/11/2026)
+
+**Prompts (recopiés tels quels).**
+> Bon maintenant je dois faire une petite vidéo de démo de mon application, je vais présenter tout d'abord les fonctionnalités du mini réseau social etc, puis aussi un petit peu le côté technique avce les requêtes dans la console etc, établis avec moi un plan pour mener à bien cette tâche. Du coup on va garder un seul compte de démo qu'on va nommer autrement et tu me donneras les logs et je créerai un autre compte en direct auquel j'ajouterai des photos que j'ai et je le ferai interagir avec l'autre histoire de bien tout montrer.
+
+> tu peux me recopier le scénario dans un fichier pdf ?
+
+> tu peux me clear le backend je dois refaire uen prise
+
+**Démarche de l'agent.** Lecture seule de la base d'abord : un seul compte
+possédait les albums. Constat dans le code : le backend recrée
+`demo@example.com` au démarrage s'il manque, et la page de connexion
+pré-remplit cet email ; d'où la proposition, validée, de donner cet email
+au compte conservé (renommé Ondine) plutôt que d'en créer un nouveau.
+Script de nettoyage hors dépôt, lancé d'abord en simulation, puis appliqué ;
+compteurs `likeCount` / `commentCount` recalculés, sans toucher `updatedAt`.
+Vérification navigateur et API. Scénario mis en page en HTML puis converti
+en PDF avec Playwright. Pour la nouvelle prise : suppression de tout ce qui
+a été créé après la préparation (compte, album, cartes, fichiers photo,
+réactions), simulation puis application, contrôle des fichiers orphelins.
+
+**Réponse aux questions de tournage.** L'onglet Réseau n'enregistre que
+lorsque les DevTools sont ouverts : les ouvrir dans une fenêtre séparée pour
+la partie technique et refaire les actions. Deux onglets d'une même fenêtre
+partagent la session : utiliser une fenêtre privée pour le second compte.
+
+**Ce que je sais expliquer sans l'agent.** Pourquoi recalculer les
+compteurs après une suppression directe en base ; pourquoi deux onglets
+partagent le même `localStorage`.
+
+### Entrée V2.13 — README de rendu (30/11/2026)
+
+**Prompt (recopié tel quel).**
+> ah non attends regarde les consignes de rendu tu peux m'aide à faire ça rapidement
+
+(avec une capture des consignes : lien du dépôt, README soigné présentant
+le projet et ses points les plus originaux, lien vers une vidéo de
+démonstration)
+
+**Démarche de l'agent.** Ajout en haut du README, sans réécrire le reste :
+lien de la vidéo (provisoire, la vidéo n'étant pas encore en ligne), deux
+captures existantes, section des points originaux, chacun vérifié dans le
+code ou la documentation (catalogue TCGdex, contrôle du thème, URL signées,
+activité calculée à la lecture, nombre de tests). Commit et push de `V2`
+et `main` validés par l'utilisateur ; le tag `v2.0` n'est pas déplacé.
+
+**Fichiers modifiés.** `README.md`, `compte-rendu/V2.md`, cette entrée.
