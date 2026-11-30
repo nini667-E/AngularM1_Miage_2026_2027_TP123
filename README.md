@@ -6,7 +6,7 @@ qui peut les voir, et échange avec ses amis. Version actuelle : **V2**,
 livrée le 29/11/2026 (tag `v2.0`)
 (mini projet TP4 à TP6), voir [REPORT.md](REPORT.md).
 
-> 🎬 **Vidéo de démonstration** : [LIEN_VIDEO_A_REMPLACER](LIEN_VIDEO_A_REMPLACER)
+> 🎬 **Vidéo de démonstration** : [voir la vidéo sur Google Drive](https://drive.google.com/file/d/1L-L6Rhws5s1sAb23nwp19acM4Ya9cRji/view?usp=sharing)
 > — le réseau social en action (inscription, albums, ajout de cartes, amis,
 > partage, likes et commentaires), puis le côté technique (requêtes HTTP,
 > JWT, URL signées, logs du serveur).
